@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Atoms Demo UI 稿</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="prototype.js"></script>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="studio-title"><span class="mark" aria-hidden="true">◐</span><h1>Atoms Demo UI 稿</h1></div>
+    <span class="studio-count" id="studio-count"></span>
+    <button class="studio-button" type="button" id="mobile-index" aria-controls="frame-nav" aria-expanded="false">画板目录</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="frame-nav" aria-label="画板目录"></aside>
+    <main class="workspace">
+      <div class="review-tools">
+        <div class="frame-bar"><p class="kicker" id="frame-group"></p><h2 id="frame-title"></h2></div>
+        <div class="controls" aria-label="画板查看工具">
+          <div class="segments" role="group" aria-label="缩放">
+            <button type="button" id="fit" aria-pressed="true">适配</button>
+            <button type="button" id="actual" aria-pressed="false">1:1</button>
+          </div>
+          <button type="button" class="studio-button" id="show-hotspots" aria-pressed="false">热点</button>
+          <a class="studio-button" id="source-image" target="_blank" rel="noopener">打开原图</a>
+        </div>
+      </div>
+      <div class="viewport" id="viewport" tabindex="0" aria-label="可滚动的画板">
+        <div class="artboard" id="artboard">
+          <img class="surface" id="frame-image" alt="" draggable="false">
+          <div class="drawn" id="drawn" hidden></div>
+          <div class="hotspots" id="hotspots" aria-label="画板内交互"></div>
+        </div>
+      </div>
+      <div class="review-footer">
+        <div class="frame-notes">
+          <span class="basis" id="frame-basis"></span><span id="frame-size"></span>
+          <p id="frame-description"></p>
+        </div>
+        <div class="step-actions" aria-label="画板翻页">
+          <button type="button" class="studio-button" id="previous" aria-label="上一屏">←</button>
+          <span id="page-number" aria-live="polite"></span>
+          <button type="button" class="studio-button" id="next" aria-label="下一屏">→</button>
+        </div>
+      </div>
+      <div class="connections" id="connections" aria-label="本屏交互去向"></div>
+    </main>
+  </div>
+</body>
+</html>

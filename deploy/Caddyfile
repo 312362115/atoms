@@ -1,0 +1,5 @@
+{$ATOMS_STUDIO_HOST}, *.{$ATOMS_APP_DOMAIN} {
+    bind {$ATOMS_PROXY_BIND:127.0.0.1}
+    tls {$ATOMS_TLS_CERT} {$ATOMS_TLS_KEY}
+    reverse_proxy 127.0.0.1:3000
+}

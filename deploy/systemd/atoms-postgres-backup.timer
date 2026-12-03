@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Atoms PostgreSQL base backup
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+Unit=atoms-postgres-backup.service
+
+[Install]
+WantedBy=timers.target

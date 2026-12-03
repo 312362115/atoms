@@ -1,0 +1,4 @@
+# Apply to the dedicated Atoms PostgreSQL primary after the remote repository is mounted.
+archive_mode = on
+archive_timeout = '60s'
+archive_command = 'mountpoint -q /mnt/atoms-backup && pgbackrest --stanza=atoms archive-push %p'

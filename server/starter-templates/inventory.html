@@ -1,0 +1,17 @@
+<main>
+  <header><p>物资管理</p><h1>库存台账</h1><p>登记物料现存量，查看需要补货的品项。</p></header>
+  <section class="metrics"><div class="metric"><span>物料品项</span><strong id="items">0</strong></div>
+    <div class="metric"><span>库存总量</span><strong id="stock">0</strong></div>
+    <div class="metric"><span>待补货</span><strong id="low">0</strong></div></section>
+  <section class="panel">
+    <h2 id="form-title">登记物料</h2>
+    <form id="stock-form"><label>物料编号<input name="sku" required maxlength="32"></label>
+      <label>物料名称<input name="name" required maxlength="80"></label>
+      <label>库存数量<input name="quantity" type="number" min="0" max="100000000" step="1" required></label>
+      <label>补货阈值<input name="minimum" type="number" min="0" max="100000000" step="1" value="0" required></label></form>
+    <div class="bar"><button id="save" class="primary" type="button">保存物料</button><button id="cancel" type="button" hidden>取消编辑</button></div>
+    <p id="status" role="status"></p>
+  </section>
+  <section class="panel"><div class="bar"><h2>库存明细</h2><label>搜索物料<input id="search" type="search" placeholder="输入编号或名称"></label></div>
+    <ul class="entries" id="ledger"></ul></section>
+</main>

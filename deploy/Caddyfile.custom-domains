@@ -1,0 +1,24 @@
+{
+    on_demand_tls {
+        ask http://127.0.0.1:3000/internal/custom-domain-tls
+    }
+}
+
+(atoms_private_proxy) {
+    bind {$ATOMS_PROXY_BIND:127.0.0.1}
+    @internal path /internal /internal/*
+    respond @internal 404
+    reverse_proxy 127.0.0.1:3000
+}
+
+{$ATOMS_STUDIO_HOST}, *.{$ATOMS_APP_DOMAIN} {
+    tls {$ATOMS_TLS_CERT} {$ATOMS_TLS_KEY}
+    import atoms_private_proxy
+}
+
+https:// {
+    tls {
+        on_demand
+    }
+    import atoms_private_proxy
+}

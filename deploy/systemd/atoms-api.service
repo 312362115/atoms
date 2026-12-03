@@ -1,0 +1,21 @@
+[Unit]
+Description=Atoms workbench and release gateway
+Requires=atoms-runner.service atoms-init.service
+After=atoms-runner.service atoms-init.service network-online.target
+
+[Service]
+Type=simple
+User=atoms-api
+Group=atoms-ipc
+WorkingDirectory=/opt/atoms
+UMask=0077
+EnvironmentFile=-/etc/atoms/api.env
+EnvironmentFile=-/etc/atoms/atoms.env
+UnsetEnvironment=OPENAI_API_KEY
+ExecStart=/usr/bin/node /opt/atoms/server/index.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

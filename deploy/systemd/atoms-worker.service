@@ -1,0 +1,21 @@
+[Unit]
+Description=Atoms build and release worker
+Requires=atoms-runner.service atoms-init.service
+After=atoms-runner.service atoms-init.service network-online.target
+
+[Service]
+Type=simple
+User=atoms-worker
+Group=atoms-ipc
+WorkingDirectory=/opt/atoms
+UMask=0077
+EnvironmentFile=-/etc/atoms/worker.env
+EnvironmentFile=-/etc/atoms/atoms.env
+ExecStart=/usr/bin/node /opt/atoms/server/worker.mjs
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=35
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

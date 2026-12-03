@@ -1,0 +1,20 @@
+[Unit]
+Description=Initialize Atoms PostgreSQL and acceptance account
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=atoms-api
+Group=atoms-ipc
+WorkingDirectory=/opt/atoms
+StateDirectory=atoms-api
+StateDirectoryMode=0700
+UMask=0077
+EnvironmentFile=-/etc/atoms/atoms.env
+EnvironmentFile=-/etc/atoms/init.env
+UnsetEnvironment=OPENAI_API_KEY
+Environment=ATOMS_DATA_DIR=/var/lib/atoms-api
+ExecStart=/usr/bin/node /opt/atoms/scripts/setup.mjs migrate
+ExecStart=/usr/bin/node /opt/atoms/scripts/setup.mjs account
+RemainAfterExit=yes

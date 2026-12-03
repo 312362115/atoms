@@ -1,0 +1,15 @@
+**
+!Dockerfile.sandbox
+!deploy/sandbox/package.json
+!deploy/sandbox/package-lock.json
+!deploy/sandbox/requirements-asgi.lock
+!deploy/sandbox/build-workspace.mjs
+!deploy/sandbox/extract-attachment.mjs
+!deploy/sandbox/inspect-project.mjs
+!deploy/sandbox/video-media.mjs
+!server/workspace-contract.mjs
+!server/attachment-contract.mjs
+!server/project-import-contract.mjs
+!server/visual-assets.mjs
+!server/video-contract.mjs
+!server/python-web.py

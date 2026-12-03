@@ -1,0 +1,8 @@
+[global]
+repo1-path=/mnt/atoms-backup/pgbackrest
+repo1-retention-full=7
+start-fast=y
+log-level-console=info
+
+[atoms]
+pg1-path=/var/lib/postgresql/17/main

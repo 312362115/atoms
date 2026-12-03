@@ -1,0 +1,16 @@
+export const paletteLabels: Readonly<Record<string,string>>;
+export const fontOptions: Readonly<Record<string,string>>;
+export const fontLabels: Readonly<Record<string,string>>;
+export const categories: Readonly<Record<string,string>>;
+export const modes: Readonly<Record<string,string>>;
+export const effectRanges: Readonly<Record<string,readonly [number,number,string]>>;
+export type Scheme='light'|'dark';
+export type ThemeReference={id:string;revision:number};
+export type ThemeSpec={category:string;mode:Scheme|'system';light:Record<string,string>;dark:Record<string,string>;
+  fonts:Record<'sans'|'serif'|'mono',string>;effects:Record<string,number>;stylePrompt:string};
+export type ThemeSnapshot=ThemeReference & {name:string;spec:ThemeSpec};
+export const featuredThemes: readonly ThemeSnapshot[];
+export function themeSpec(value:unknown):ThemeSpec;
+export function themeName(value:unknown):string;
+export function themeSnapshot(value:unknown):ThemeSnapshot;
+export function themeVariables(spec:ThemeSpec,mode:Scheme):Record<string,string>;

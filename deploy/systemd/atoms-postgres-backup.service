@@ -1,0 +1,10 @@
+[Unit]
+Description=Atoms PostgreSQL base backup to the off-host repository
+RequiresMountsFor=/mnt/atoms-backup
+
+[Service]
+Type=oneshot
+User=postgres
+Group=postgres
+ExecStartPre=/usr/bin/mountpoint -q /mnt/atoms-backup
+ExecStart=/usr/bin/pgbackrest --stanza=atoms --type=full backup

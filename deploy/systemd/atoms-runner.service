@@ -1,0 +1,22 @@
+[Unit]
+Description=Atoms sandbox runner
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=simple
+User=atoms-runner
+Group=atoms-ipc
+SupplementaryGroups=docker
+WorkingDirectory=/opt/atoms
+RuntimeDirectory=atoms-runner
+RuntimeDirectoryMode=0750
+UMask=0007
+EnvironmentFile=/etc/atoms/runner.env
+ExecStart=/usr/bin/node /opt/atoms/server/runner.mjs
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

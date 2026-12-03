@@ -1,0 +1,112 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "target": "agent-documents",
+  "status": "passed",
+  "checked": [
+    "pdf-page-numbered-text",
+    "docx-text",
+    "xlsx-named-sheet",
+    "browser-documents-reach-build-agent",
+    "wrong-container-format-rejected",
+    "nested-folder-upload",
+    "unsupported-folder-member-disclosed",
+    "pptx-slide-numbered-text",
+    "source-index-reaches-agent",
+    "agent-reads-beyond-inline-reference",
+    "unselected-reference-denied",
+    "reference-activity-visible",
+    "pdf-download-matches-upload",
+    "folder-zip-preserves-source-paths",
+    "downloads-require-studio-session"
+  ],
+  "notCovered": [
+    "real-model",
+    "production-runsc",
+    "scanned-document-ocr"
+  ],
+  "date": "2026-12-03",
+  "scope": "Chromium, disposable PostgreSQL, offline Docker parser and builder, fixture model",
+  "image": "sha256:472b88d16877c7029dfdaf2bc8791da5dbffc281f189c70a5f20691e45fdd767",
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/",
+    "browser": "Chromium headless",
+    "mobileWidth": 390,
+    "login": true,
+    "documentPicker": true,
+    "folderPicker": true,
+    "noHorizontalOverflow": true,
+    "scriptErrors": 0
+  },
+  "regressions": [
+    {
+      "command": "pnpm acceptance:attachments",
+      "checked": [
+        "composer-uploads-files",
+        "content-disguise-rejected",
+        "repeat-upload-idempotent",
+        "remove-draft-reference",
+        "model-receives-source-text-and-image-bytes",
+        "persisted-reference-names",
+        "images-excluded-from-task-json",
+        "draft-cleared-after-acceptance",
+        "clipboard-image-attached-to-project-chat",
+        "unsupported-image-model-is-actionable",
+        "explicit-retry-without-image",
+        "image-requires-studio-session",
+        "published-audience-cannot-read-attachment",
+        "searchable-workspace-library",
+        "authorized-image-preview",
+        "scheduled-task-reuses-captured-image",
+        "overdue-schedule-dispatched-on-worker-recovery",
+        "single-run-after-restart"
+      ]
+    },
+    {
+      "command": "pnpm acceptance:followups",
+      "checked": [
+        "busy-project-admission",
+        "idempotent-queue-replay",
+        "session-required",
+        "reorder-edit-and-remove",
+        "queue-survives-browser-refresh-and-worker-restart",
+        "approval-still-blocks-followups",
+        "version-bound-at-admission",
+        "ordered-sequential-builds",
+        "cancelled-not-executed",
+        "scheduled-job-respects-queue",
+        "expired-followup-never-reaches-model"
+      ]
+    },
+    {
+      "command": "pnpm acceptance:workspace",
+      "checked": [
+        "isolated-react-build",
+        "typescript-backend-build",
+        "css-json-svg-imports",
+        "sealed-source-and-toolchain",
+        "published-backend-transformation",
+        "persist-after-reload",
+        "add-and-edit-source-modules",
+        "independent-current-and-published-versions",
+        "update-and-data-retention",
+        "build-diagnostic-for-unapproved-import",
+        "failed-build-keeps-live-version",
+        "approved-incremental-build",
+        "paged-version-source-read",
+        "outside-source-path-denied",
+        "repair-uses-candidate-snapshot",
+        "visible-source-tool-activity",
+        "untouched-source-retained",
+        "removed-source-file",
+        "ambiguous-source-change-denied",
+        "incremental-publish-retains-records",
+        "stable-url-rollback",
+        "rollback-preserves-records",
+        "static-workspace"
+      ]
+    }
+  ],
+  "localWorkerReady": true
+}

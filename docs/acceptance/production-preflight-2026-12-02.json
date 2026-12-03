@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-02",
+  "scope": "Atoms workspace and local OrbStack only",
+  "host": "macOS",
+  "orbstack": {
+    "engine": "Linux",
+    "registeredLinuxMachines": 0,
+    "atomsNamedMachines": 0,
+    "runscExactNameRegistered": false,
+    "cachedSandboxImage": "linux/arm64",
+    "cachedDisposablePostgresImage": "linux/arm64",
+    "runscProbe": {
+      "stage": "container-create",
+      "status": "blocked",
+      "diagnostic": "unknown or invalid runtime name: runsc",
+      "guestStarted": false,
+      "remainingScopedProbes": 0
+    }
+  },
+  "knownConfigurationLocations": {
+    "projectAcceptanceEnvironmentFilePresent": false,
+    "privateSiteConfigurationConfirmed": false,
+    "privateTlsConfigurationConfirmed": false,
+    "dedicatedOffHostBackupConfigurationConfirmed": false,
+    "method": "Presence checks on known project configuration names only; no credential files or values read"
+  },
+  "preflightGuardsChecked": [
+    "Four synthetic sessions receive five requests each",
+    "A single or duplicate session is rejected",
+    "Disabled TLS certificate verification is rejected before credential loading",
+    "Unknown concentrated acceptance group is rejected before environment creation",
+    "runsc probe shell syntax"
+  ],
+  "productionGates": {
+    "realModel": "not-run",
+    "LinuxRunsc": "blocked",
+    "trustedPrivateHttps": "blocked",
+    "multiSessionCapacity": "not-run",
+    "offHostWalRecovery": "not-run"
+  },
+  "localAcceptanceRerun": false
+}

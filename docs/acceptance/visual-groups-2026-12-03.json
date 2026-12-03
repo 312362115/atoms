@@ -1,0 +1,68 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "visual-groups",
+  "checked": [
+    "icon-library-requires-studio-session",
+    "static-and-react-svg-are-first-class-preview-elements",
+    "svg-color-only-and-discard",
+    "modifier-multi-select",
+    "catalog-pagination-search-and-recents",
+    "svg-replaces-group-and-preserves-attributes",
+    "pinned-group-remains-outlined",
+    "touch-compatible-multi-select-toggle",
+    "six-targets-batch-commit-no-model",
+    "pin-reopening-and-refresh-retain-selection",
+    "svg-survives-react-rerender",
+    "live-svg-unchanged-until-publish",
+    "svg-and-text-live-on-fixed-address",
+    "project-zip-roundtrips-frozen-geometry",
+    "non-catalog-geometry-rejected",
+    "mixed-selection-offers-instruction-only",
+    "mixed-selection-targets-reach-agent-request",
+    "source-iteration-preserves-saved-svg",
+    "rollback-restores-authored-svg-and-keeps-live-data"
+  ],
+  "evidence": {
+    "project": "b46e9533-ac17-4eb6-a34e-a041832cbeb9",
+    "firstVersion": "646d83e3-4495-4733-b464-429740573acd",
+    "groupTask": "d403e399-4518-4f72-a1ad-abc29f16d3da",
+    "groupVersion": "f59db118-ac20-4445-b077-b3db53c55214",
+    "importedVersion": "1bdde0fa-d038-42af-8f3b-5ebc7d608eb7",
+    "mixedTask": "10891e01-5469-4368-b471-a3da2f057a5b",
+    "rollbackTask": "02eb83d1-90b0-4b86-8fb8-958ca0ba37cf"
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:visual-groups",
+  "image": "sha256:9007d2b10cc7dfc9c1b9ee213d64927516dad1687b1cb51cf9240f365e2ddac4",
+  "catalog": {
+    "package": "lucide-react",
+    "icons": 1544
+  },
+  "scope": "Chromium headless, disposable PostgreSQL, offline Docker, source and mixed-selection Agent response supplied by fixtures, no model configured for direct group edits",
+  "regressions": {
+    "images": {
+      "command": "pnpm acceptance:visual",
+      "passed": 25
+    },
+    "video": {
+      "command": "pnpm acceptance:video",
+      "passed": 18
+    }
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025",
+    "viewport": 390,
+    "login": true,
+    "existingBudgetPreview": true,
+    "visualSelection": true,
+    "multiSelectToggle": true,
+    "scriptErrors": 0
+  }
+}

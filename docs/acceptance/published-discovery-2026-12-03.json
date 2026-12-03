@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "target": "published-discovery",
+  "mode": "fixture",
+  "runtime": "docker",
+  "transport": "private-https-self-signed-pinned",
+  "checked": [
+    "published-index-requires-a-studio-session",
+    "homepage-shows-six-published-previews",
+    "discover-pages-across-recent-project-limit-and-hides-inactive-entries",
+    "publication-cursors-are-bound-to-the-filter",
+    "mobile-published-search-is-literal-and-finds-an-older-app",
+    "discover-link-opens-original-https-release",
+    "remix-from-discover-creates-a-separate-project-from-the-published-version"
+  ],
+  "evidence": {
+    "totalPublished": 26,
+    "oldProject": "34dd6234-bc96-4e12-b9ac-f674178de22d",
+    "originalVersion": "d135fac9-08a5-4d25-9704-426821710cec",
+    "remixProject": "c6e7e7f8-1ae5-4e6a-ad1a-580ba64eda5a"
+  },
+  "notCovered": [
+    "external-model",
+    "external-production-domain",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:published-discovery",
+  "scope": "Chromium and disposable PostgreSQL. The original release and Remix used the real local workbench, a loopback generation fixture and private HTTPS. Synthetic projects were used to exercise pagination.",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 42
+  },
+  "regression": [
+    {
+      "command": "pnpm acceptance:project-index",
+      "passed": 7
+    }
+  ],
+  "mobileScreenshot": "published-discovery-mobile-2026-12-03.png"
+}

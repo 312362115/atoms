@@ -1,0 +1,47 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "scheduled-reminders",
+  "checked": [
+    "notification-inbox-requires-a-studio-session",
+    "reminders-work-without-a-project-or-model",
+    "weekday-preset-calculates-the-selected-local-time-in-an-iana-zone",
+    "missed-once-reminder-is-delivered-on-worker-start",
+    "paused-reminder-does-not-deliver-when-overdue",
+    "delivery-consumes-the-once-schedule-and-records-history-with-no-model-task",
+    "unread-badge-and-mobile-inbox-show-real-delivery",
+    "read-receipt-persists-across-refresh-and-browser-sessions",
+    "recurring-edit-and-toggle-preserve-timezone-and-advance-next-run",
+    "same-recurring-slot-never-delivers-twice-after-restart",
+    "editing-the-schedule-preserves-already-delivered-content"
+  ],
+  "evidence": {
+    "recurring": "2538f920-b312-4775-b3ac-dae3a1939b38",
+    "once": "167a2298-081e-4783-b015-b0e6f04c7053",
+    "delivery": "af93cba8-f838-417d-bf71-80c2d8edd51d"
+  },
+  "notCovered": [
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:reminders",
+  "image": "sha256:9007d2b10cc7dfc9c1b9ee213d64927516dad1687b1cb51cf9240f365e2ddac4",
+  "scope": "Real headless Chromium, disposable PostgreSQL, private HTTPS and a Worker with no model or external services configured",
+  "regression": {
+    "command": "pnpm acceptance:followups",
+    "passed": 12,
+    "historyLink": true
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025",
+    "viewport": 390,
+    "login": true,
+    "reminderForm": true,
+    "weekdayPreset": true,
+    "existingBudgetPreview": true,
+    "noSubmissions": true,
+    "scriptErrors": 0
+  }
+}

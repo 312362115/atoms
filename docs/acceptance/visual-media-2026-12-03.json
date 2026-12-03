@@ -1,0 +1,52 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "visual-editor",
+  "checked": [
+    "image-upload-previews-normalized-webp",
+    "discard-restores-responsive-image",
+    "reuse-image-from-library",
+    "image-alt-and-fit-preview",
+    "pinned-image-persists-after-preview-reload",
+    "three-pinned-element-edits",
+    "drafts-survive-preview-reload",
+    "text-and-style-preview",
+    "save-without-model",
+    "visual-metadata-bound-to-version-hash",
+    "text-survives-react-rerender",
+    "old-publication-remains-active",
+    "image-version-owns-normalized-bytes",
+    "published-editor-output-persists",
+    "published-records-and-interaction-preserved",
+    "fixed-address-publishes-replacement-image",
+    "exported-visual-configuration",
+    "visual-edits-survive-source-reimport",
+    "zip-reimport-renders-identical-replacement-image",
+    "mismatched-resource-digest-rejected-at-admission",
+    "clear-one-saved-edit-independently",
+    "missing-target-does-not-create-version",
+    "unapplied-style-does-not-create-version",
+    "rollback-reverts-design-and-keeps-data",
+    "rollback-restores-original-responsive-image"
+  ],
+  "notCovered": [
+    "real-model",
+    "production-runsc",
+    "video-replacement",
+    "global-theme-library"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:visual",
+  "image": "sha256:f08b877df28bd9fda9fc15b5cc5d5ff8f15d2b7c4a862d08b65bb9d83455203a",
+  "scope": "Chromium headless, disposable PostgreSQL, offline Docker Runner, fixture for initial source, no model configuration for visual commits",
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025",
+    "viewport": 390,
+    "login": true,
+    "existingBudgetPreview": true,
+    "visualSelection": true,
+    "scriptErrors": 0
+  }
+}

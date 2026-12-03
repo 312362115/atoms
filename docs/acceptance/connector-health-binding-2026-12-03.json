@@ -1,0 +1,69 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "connector-catalog-and-binding",
+  "checked": [
+    "consent-denied",
+    "browser-bound-state",
+    "consent-approved",
+    "single-use-callback",
+    "encrypted-storage",
+    "resource-binding",
+    "pkce",
+    "catalog-discovers-an-allowed-tool-on-the-second-page",
+    "probe-distinguishes-offline-empty-and-ready-catalogs",
+    "operator-can-filter-and-inspect-without-model-or-tool-execution",
+    "connector-check-result-excludes-oauth-tokens",
+    "worker-tool-call",
+    "refresh-token-rotation",
+    "concurrent-refresh-deduplication",
+    "provider-revocation-detected",
+    "reauthorization",
+    "admission-captures-the-exact-connection-for-direct-queued-and-scheduled-tasks",
+    "old-direct-queued-and-scheduled-tasks-do-not-run-under-reconnected-grants",
+    "default-retry-preserves-the-old-binding",
+    "fresh-confirmed-task-uses-the-new-connection",
+    "local-disconnection",
+    "provider-token-revocation"
+  ],
+  "counts": {
+    "visits": 4,
+    "consents": 3,
+    "denials": 1,
+    "exchanges": 3,
+    "refreshes": 1,
+    "rejectedRefreshes": 1,
+    "toolReads": 4,
+    "toolListFirst": 8,
+    "toolListSecond": 8,
+    "revocations": 4,
+    "fixtureErrors": 0
+  },
+  "notCovered": [
+    "external-provider-account",
+    "production-domain"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:connector-oauth",
+  "image": "sha256:d65c260da939fe71cfb1aae99d042a4d5aabb46f1c6f706ed0aa5bb132bbb3e2",
+  "scope": "Headless Chromium, disposable PostgreSQL, private HTTPS and isolated local OAuth, MCP and model services",
+  "regression": {
+    "command": "pnpm acceptance:connector-actions",
+    "passed": 15
+  },
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 21
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025",
+    "viewport": 390,
+    "login": true,
+    "connectorSearchAndFilter": true,
+    "unconfiguredDetails": true,
+    "existingStorageStillVisible": true,
+    "scriptErrors": 0
+  }
+}

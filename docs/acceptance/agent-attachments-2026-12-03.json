@@ -1,0 +1,69 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "target": "agent-attachments",
+  "status": "passed",
+  "checked": [
+    "composer-uploads-files",
+    "content-disguise-rejected",
+    "repeat-upload-idempotent",
+    "remove-draft-reference",
+    "model-receives-source-text-and-image-bytes",
+    "persisted-reference-names",
+    "images-excluded-from-task-json",
+    "draft-cleared-after-acceptance",
+    "clipboard-image-attached-to-project-chat",
+    "unsupported-image-model-is-actionable",
+    "explicit-retry-without-image",
+    "image-requires-studio-session",
+    "published-audience-cannot-read-attachment",
+    "searchable-workspace-library",
+    "authorized-image-preview",
+    "scheduled-task-reuses-captured-image"
+  ],
+  "notCovered": [
+    "real-vision-model",
+    "production-release"
+  ],
+  "date": "2026-12-03",
+  "scope": "Chromium, disposable PostgreSQL, offline Docker, local fixture with real image bytes",
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/",
+    "browser": "Chromium headless",
+    "mobileWidth": 390,
+    "login": true,
+    "attachmentPicker": true,
+    "resourceDialog": true,
+    "noHorizontalOverflow": true,
+    "scriptErrors": 0
+  },
+  "agentRegression": {
+    "command": "pnpm acceptance:agent",
+    "status": "passed",
+    "checked": [
+      "folders",
+      "favorites",
+      "resource-context",
+      "MCP-tool-calls",
+      "planning-revision",
+      "approval-after-refresh",
+      "candidate-repair",
+      "file-tree",
+      "visual-edit",
+      "manual-code-edit",
+      "device-switch",
+      "scheduled-build",
+      "publish",
+      "update",
+      "rollback",
+      "data-retention",
+      "version-thumbnail",
+      "generic-data",
+      "read-only-project-chat",
+      "schedule-edit-and-pause",
+      "standalone-preview",
+      "rename"
+    ]
+  }
+}

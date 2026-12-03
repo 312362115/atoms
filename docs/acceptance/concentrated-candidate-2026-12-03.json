@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-03",
+  "status": "passed-local",
+  "candidate": "atoms-0.1.0-5ddc94da6c19.tar.gz",
+  "archiveSha256": "a075a8245b130e07d9f69df04258975ccba4fab61c29b1129a05ddf387bec047",
+  "scope": "Unpacked checksum-verified current release with lockfile-matched installed dependencies. Disposable PostgreSQL, Docker Runner and Chromium over private HTTPS. Model and MCP traffic used private loopback fixtures.",
+  "commands": [
+    "pnpm acceptance:local",
+    "pnpm acceptance:agent"
+  ],
+  "cases": [
+    {
+      "case": "AC-01",
+      "status": "passed-fixture",
+      "evidence": {
+        "project": "fe33556a-4f3e-4e84-bf59-83dbde7139e4",
+        "taskId": "92ca1f6e-cd34-4dfa-8448-0b3bcdd34c2e",
+        "blankDisabled": true,
+        "exampleEdited": true
+      }
+    },
+    {
+      "case": "AC-02",
+      "status": "blocked",
+      "evidence": {
+        "fixtureTemperature": "f3b28842-6092-4984-ac5a-c3029d0655a3",
+        "conversion": [
+          "0 → 32",
+          "-40 → -40"
+        ],
+        "requires": "真实模型"
+      }
+    },
+    {
+      "case": "AC-03",
+      "status": "passed-fixture",
+      "evidence": {
+        "desktopTotal": 120,
+        "mobileDeletionTotal": 60,
+        "emptyAsZero": true,
+        "negativeRejected": true
+      }
+    },
+    {
+      "case": "AC-04",
+      "status": "passed-fixture",
+      "evidence": {
+        "project": "fe33556a-4f3e-4e84-bf59-83dbde7139e4",
+        "otherProject": "1260b7ab-5347-47e4-bdc9-9af9f2464e4f",
+        "otherTotal": 0,
+        "reopenedOriginal": true
+      }
+    },
+    {
+      "case": "AC-05",
+      "status": "passed-fixture",
+      "evidence": {
+        "versions": [
+          "1cefbf7a-5cc4-451b-82b5-a2028d7413ea",
+          "8342601d-20cf-43d2-b95f-1493c9b383e3"
+        ],
+        "fixture": true,
+        "mobileColumns": 1,
+        "persistedRowCount": 2
+      }
+    },
+    {
+      "case": "AC-06",
+      "status": "passed-fixture",
+      "evidence": {
+        "sourceTask": "92ca1f6e-cd34-4dfa-8448-0b3bcdd34c2e",
+        "previewVersion": "1cefbf7a-5cc4-451b-82b5-a2028d7413ea",
+        "currentVersion": "8342601d-20cf-43d2-b95f-1493c9b383e3",
+        "historyWritesIsolated": true
+      }
+    },
+    {
+      "case": "AC-07",
+      "status": "passed-fixture",
+      "evidence": {
+        "lineage": [
+          {
+            "number": 1,
+            "id": "1cefbf7a-5cc4-451b-82b5-a2028d7413ea",
+            "restored_from": null
+          },
+          {
+            "number": 2,
+            "id": "8342601d-20cf-43d2-b95f-1493c9b383e3",
+            "restored_from": null
+          },
+          {
+            "number": 3,
+            "id": "714a6c31-2b79-42f2-bd16-0379498a5f99",
+            "restored_from": "1cefbf7a-5cc4-451b-82b5-a2028d7413ea"
+          },
+          {
+            "number": 4,
+            "id": "ffb96e43-f1bc-43e3-9715-c3a5ae2185a7",
+            "restored_from": "8342601d-20cf-43d2-b95f-1493c9b383e3"
+          }
+        ],
+        "cancelPreserved": true
+      }
+    },
+    {
+      "case": "AC-08",
+      "status": "passed-fixture",
+      "evidence": {
+        "initial": "59a24874-0f9c-4441-b111-32edc489fc88",
+        "actualFixtureTimeoutMs": 120183,
+        "timeoutTask": "850e8dd8-1e2e-4879-ae0f-df49f7082ba6",
+        "timeoutRetry": "b9e35157-ee84-4b2a-a17d-ff12f7d3cb48",
+        "failedCheck": "e0a7b7f3-1d4f-4b94-8dc9-72f3e4173031",
+        "checkRetry": "ef2341f2-3b03-44f8-8529-d0177fc3b525",
+        "unconfigured": "1860da86-1d7a-4c0d-b1aa-d7b63fec16f1",
+        "versionsAndSavedDataPreserved": true
+      }
+    },
+    {
+      "case": "AC-09",
+      "status": "passed-fixture",
+      "evidence": {
+        "taskId": "92ca1f6e-cd34-4dfa-8448-0b3bcdd34c2e",
+        "acceptedTasks": 1,
+        "idempotencyReplay": true,
+        "reloadDuringGeneration": true
+      }
+    },
+    {
+      "case": "AC-10",
+      "status": "passed-fixture",
+      "evidence": {
+        "invalidPasswordRejected": true,
+        "privateProjectRequiresLogin": true,
+        "oldSessionRevoked": true,
+        "appSessionCannotManageRelease": true
+      }
+    },
+    {
+      "case": "AC-11",
+      "status": "passed-fixture",
+      "evidence": {
+        "rejectedTasks": [
+          "09490dd9-8b6c-4862-81d4-af3089932876",
+          "85e3f912-e547-4200-884e-8ccd4413d1fa",
+          "7466e237-d72d-416b-9e20-e695275f45dd"
+        ],
+        "verifiedV1": true
+      }
+    },
+    {
+      "case": "AC-12",
+      "status": "passed-fixture",
+      "evidence": {
+        "failed": "30d9854b-74e2-45e9-af1f-f748c048cb39",
+        "retry": "b35cbdc1-cfe7-469b-9dda-e80c6da19742",
+        "added": 1
+      }
+    },
+    {
+      "case": "AC-13",
+      "status": "passed-fixture",
+      "evidence": {
+        "failedRestore": "132f7ca7-8063-426b-9916-45bc8c7caebb",
+        "retry": "09598f12-cbb7-474b-a5f7-95a473143d2f",
+        "preservedData": true
+      }
+    },
+    {
+      "case": "AC-14",
+      "status": "passed-fixture",
+      "evidence": {
+        "oldValue": 30,
+        "draftValue": 35,
+        "retryValue": 35
+      }
+    },
+    {
+      "case": "AC-15",
+      "status": "passed-fixture",
+      "evidence": {
+        "competingRestore": 409
+      }
+    },
+    {
+      "case": "AC-16",
+      "status": "passed-fixture",
+      "evidence": {
+        "budgetDataPreserved": true,
+        "incompatibleCandidateRejected": true
+      }
+    },
+    {
+      "case": "AC-17",
+      "status": "passed-fixture",
+      "evidence": {
+        "lineCents": [
+          101,
+          235,
+          11
+        ],
+        "totalCents": 347,
+        "categorized": true,
+        "invalidKeepsLastValid": true
+      }
+    },
+    {
+      "case": "AC-18",
+      "status": "blocked",
+      "evidence": {
+        "fixtureRelease": "45c76703-8633-477f-bfa4-e3c276a87192",
+        "verified": "私有 HTTPS 上的前后端测试产物与 PG 读回",
+        "requires": "真实模型"
+      }
+    },
+    {
+      "case": "AC-19",
+      "status": "passed-fixture",
+      "evidence": {
+        "failed": "818d5aa4-c8ad-45d8-af6b-3ff9279a8578",
+        "update": "bca4c015-26f8-436d-a43e-342f391fbaf8",
+        "rollback": "43e381dc-b041-49dd-8999-de7165143379",
+        "stableAddress": true,
+        "preservedData": true
+      }
+    },
+    {
+      "case": "AC-20",
+      "status": "passed-fixture",
+      "evidence": {
+        "independentAppBrowserReadsStoredBudget": true,
+        "previewAndPublishedDataSeparate": true,
+        "unauthenticatedDenied": true
+      }
+    },
+    {
+      "case": "AC-21",
+      "status": "passed-fixture",
+      "evidence": {
+        "queuedAndRunning": true,
+        "browserAndApi": true
+      }
+    }
+  ],
+  "agentChecks": [
+    "folders",
+    "favorites",
+    "resource-context",
+    "MCP-tool-calls",
+    "planning-revision",
+    "approval-after-refresh",
+    "candidate-repair",
+    "file-tree",
+    "visual-edit",
+    "manual-code-edit",
+    "device-switch",
+    "scheduled-build",
+    "publish",
+    "update",
+    "rollback",
+    "data-retention",
+    "version-thumbnail",
+    "generic-data",
+    "read-only-project-chat",
+    "schedule-edit-and-pause",
+    "standalone-preview",
+    "rename"
+  ],
+  "screenshots": [
+    "candidate-budget-mobile-2026-12-03.png",
+    "candidate-release-history-2026-12-03.png"
+  ],
+  "notCovered": [
+    "real-model-generation",
+    "real-provider-connectors",
+    "production-runsc-and-systemd",
+    "trusted-production-https",
+    "production-capacity",
+    "off-host-WAL-PITR"
+  ]
+}

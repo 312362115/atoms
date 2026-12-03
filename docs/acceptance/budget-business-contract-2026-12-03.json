@@ -1,0 +1,177 @@
+{
+  "status": "passed",
+  "target": "budget-business-contract",
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:fixture budget",
+  "mode": "fixture",
+  "runtime": "docker",
+  "transport": "private-https-self-signed-pinned",
+  "scope": "Dedicated PostgreSQL, Chromium, Docker sandbox and a loopback model fixture. The existing 64025 workbench kept its original web build.",
+  "checks": [
+    {
+      "check": "budget-preview-desktop-and-mobile",
+      "status": "passed",
+      "rowCount": 2,
+      "revision": 3,
+      "mobileDeleteTotal": "60.00",
+      "desktopTotal": "120.00",
+      "emptyAsZero": true,
+      "invalidKeptValue": true
+    },
+    {
+      "check": "published-budget-add-edit-delete-postgres-and-reload",
+      "status": "passed",
+      "version": "f59b26e9-46f4-4f63-aa16-d529c893bbc0",
+      "rowCount": 1,
+      "revision": 4,
+      "added": 1,
+      "edited": 2,
+      "deleted": 4,
+      "reloadedTotal": "70.00"
+    },
+    {
+      "check": "budget-iterated-per-line-rounding-and-category-balancing",
+      "status": "passed",
+      "version": "c5cff5ee-3008-4e81-a467-d3f9506cf772",
+      "rowCount": 3,
+      "revision": 4,
+      "amounts": [
+        "1.01",
+        "2.35",
+        "0.11"
+      ],
+      "total": "3.47",
+      "categoriesMatch": true
+    },
+    {
+      "check": "budget-restore-and-reapply",
+      "status": "passed",
+      "lineage": [
+        {
+          "number": 1,
+          "id": "f59b26e9-46f4-4f63-aa16-d529c893bbc0",
+          "restored_from": null
+        },
+        {
+          "number": 2,
+          "id": "c5cff5ee-3008-4e81-a467-d3f9506cf772",
+          "restored_from": null
+        },
+        {
+          "number": 3,
+          "id": "6300bd19-49f0-43b3-987a-2ca441608589",
+          "restored_from": "f59b26e9-46f4-4f63-aa16-d529c893bbc0"
+        },
+        {
+          "number": 4,
+          "id": "b560c2ee-1d60-463d-93c0-39f3a4364cee",
+          "restored_from": "c5cff5ee-3008-4e81-a467-d3f9506cf772"
+        }
+      ]
+    },
+    {
+      "check": "build-preview-publish-update-rollback",
+      "status": "passed",
+      "projectId": "ac80c8dc-a451-49e6-bdcd-c8711a54cab6",
+      "buildTasks": [
+        "20aa91b1-07d3-4f8d-8187-eec6e77c08c4",
+        "1f5bd0e4-7cec-471d-96b7-f05996030a4d"
+      ],
+      "releaseTasks": [
+        "76637275-c7ac-4a56-902c-a77fc46392af",
+        "755ff242-953a-43e4-a393-829ac722c9a3",
+        "390f436d-997c-42b0-a98f-c8623afdb06a"
+      ],
+      "versions": [
+        "f59b26e9-46f4-4f63-aa16-d529c893bbc0",
+        "c5cff5ee-3008-4e81-a467-d3f9506cf772"
+      ],
+      "calls": [
+        {
+          "task_id": "20aa91b1-07d3-4f8d-8187-eec6e77c08c4",
+          "state": "completed",
+          "response_hash": "81dc4d104dd487038980865977642f081f4ba106cd39b86b0bb6f905fb197b1a"
+        },
+        {
+          "task_id": "1f5bd0e4-7cec-471d-96b7-f05996030a4d",
+          "state": "completed",
+          "response_hash": "ac01b3c51a862b83d1e7f3c6ee4f9b1937f56238c59b551cfa054afabaa305fc"
+        }
+      ],
+      "modelRequests": [
+        {
+          "id": "dcb58c5a-3a0c-4978-b01a-4e99079810dc",
+          "task_id": "20aa91b1-07d3-4f8d-8187-eec6e77c08c4",
+          "model": "acceptance-fixture",
+          "stage": "build",
+          "state": "completed",
+          "result_kind": "answer",
+          "http_status": 200,
+          "response_hash": "7609c72b76bd40c0497c504c9022916034854c9be32da47dce353af8f430d43e"
+        },
+        {
+          "id": "e8ea3be0-8bc0-4db6-96bf-ffbab277bde1",
+          "task_id": "1f5bd0e4-7cec-471d-96b7-f05996030a4d",
+          "model": "acceptance-fixture",
+          "stage": "build",
+          "state": "completed",
+          "result_kind": "answer",
+          "http_status": 200,
+          "response_hash": "634feda7f1dd3d288df5b2239e7e6ded2987e913a4799757c2803efa85e2dfd3"
+        }
+      ],
+      "releases": [
+        {
+          "operation": "publish",
+          "generation": 1,
+          "version_id": "f59b26e9-46f4-4f63-aa16-d529c893bbc0"
+        },
+        {
+          "operation": "publish",
+          "generation": 2,
+          "version_id": "c5cff5ee-3008-4e81-a467-d3f9506cf772"
+        },
+        {
+          "operation": "rollback",
+          "generation": 3,
+          "version_id": "f59b26e9-46f4-4f63-aa16-d529c893bbc0"
+        }
+      ],
+      "data": [
+        {
+          "environment": "preview",
+          "revision": 4,
+          "row_count": 3
+        },
+        {
+          "environment": "published",
+          "revision": 4,
+          "row_count": 1
+        }
+      ]
+    },
+    {
+      "check": "wrong-budget-total-rejected-by-sandbox",
+      "status": "passed",
+      "taskId": "ee1e08fc-9290-46eb-bab8-cd5a8e28d8af",
+      "errorCode": "BROWSER_CHECK_FAILED",
+      "retainedRelease": "f59b26e9-46f4-4f63-aa16-d529c893bbc0"
+    }
+  ],
+  "roundingRegression": {
+    "singleLineAggregateTotal": "1.01",
+    "threeLineAggregateTotal": "3.46",
+    "threeLinePerItemTotal": "3.47"
+  },
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 42
+  },
+  "realAcceptancePreflight": "No configured model returns a nonzero exit code before creating a harness.",
+  "notCovered": [
+    "actual-model-generated-artifacts",
+    "production-host",
+    "production-capacity"
+  ],
+  "publishedMobileScreenshot": "published-budget-contract-2026-12-03.png"
+}

@@ -1,0 +1,58 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "github-atomic-push",
+  "checked": [
+    "public-repositories-cannot-be-a-push-target",
+    "review-shows-only-changed-source-and-makes-no-commit",
+    "branch-advance-between-review-and-mutation-rejects-the-commit",
+    "changed-files-are-committed-with-unmanaged-repository-files-preserved",
+    "sync-baseline-advances-without-publishing-the-application",
+    "lost-response-is-reconciled-without-repeating-the-mutation"
+  ],
+  "evidence": {
+    "project": "0c1cd5de-aea8-4b1b-bd97-b4ca5d450e3c",
+    "original": "a1d9d8e7-5629-4122-8333-1d796d9d7fd2",
+    "firstRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "pushCounts": {
+      "attempts": 3,
+      "applied": 2
+    },
+    "commits": [
+      "c91d21f959c7e8d87822abbf58fac3484e0dee63",
+      "f13b2eb909252a5c4b6b0a8e38371a597812e575"
+    ]
+  },
+  "notCovered": [
+    "private-github-production-credential",
+    "external-github-write",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:github-push",
+  "scope": "Chromium with disposable PostgreSQL, Docker and an isolated HTTPS fixture serving the GitHub API contract",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 34
+  },
+  "regression": {
+    "command": "pnpm acceptance:github",
+    "passed": 12
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/?project=05354f6c-8e5f-4014-9a37-069e269f97c1",
+    "publicRepositoryRemainsReadOnly": true,
+    "previewImageWidth": 256,
+    "viewport": 390,
+    "scriptErrors": 0,
+    "projectWrites": 0
+  },
+  "pending": [
+    "external-private-github-write",
+    "create-or-associate-a-new-github-repository-from-an-existing-generated-project",
+    "synchronize-editor-media-assets-through-github",
+    "production-runsc"
+  ]
+}

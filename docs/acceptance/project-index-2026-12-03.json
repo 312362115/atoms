@@ -1,0 +1,53 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "workspace-project-index",
+  "checked": [
+    "all-sixty-six-projects-page-in-a-stable-order-with-no-gaps-or-duplicates",
+    "loading-the-next-page-expands-the-real-project-gallery",
+    "a-cursor-cannot-be-reused-after-changing-filters",
+    "literal-search-finds-old-projects-and-excludes-deleted-ones",
+    "favorite-and-folder-filters-cover-results-outside-recent-projects",
+    "archived-projects-page-and-search-independently",
+    "scheduled-task-target-can-be-found-outside-the-recent-list-and-stays-selected-during-search"
+  ],
+  "evidence": {
+    "projects": {
+      "active": 66,
+      "archived": 30
+    },
+    "oldProject": "492afe12-7ce0-4a1c-8b0a-8d6bc404baf3",
+    "schedule": "3a2a6a1d-b727-48c8-8c8c-1135789798dc"
+  },
+  "notCovered": [
+    "production-database-traffic",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:project-index",
+  "scope": "Separate work directory, Chromium and disposable PostgreSQL. Seeded synthetic projects with duplicate and microsecond timestamps; saved a real schedule through the browser",
+  "image": "sha256:9932d97715a8abe8c9fc59afe980349629bb016243d3e99f4246c67deefcc7fa",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 41
+  },
+  "regression": [
+    {
+      "command": "pnpm acceptance:project-organization",
+      "passed": 8
+    },
+    {
+      "command": "pnpm acceptance:reminders",
+      "passed": 11
+    }
+  ],
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/",
+    "health": 200,
+    "originalWebBuild": true,
+    "newProjectIndexDeployed": false
+  },
+  "screenshot": "/tmp/atoms-project-index.Y4x7jl/.data/acceptance-evidence/fixture-2026-12-03T03-22-02-478Z/project-index-mobile.png"
+}

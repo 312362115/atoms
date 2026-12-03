@@ -1,0 +1,55 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "initial-release-data",
+  "checked": [
+    "snapshot-review-shows-real-counts-and-requires-opt-in",
+    "review-works-on-mobile",
+    "changed-records-reject-the-reviewed-snapshot-before-admission",
+    "concurrent-file-changes-prevent-release-and-leave-both-environments-consistent",
+    "first-release-commits-data-and-identical-independent-file-chunks",
+    "release-history-records-migration-counts",
+    "later-updates-preserve-production-edits-and-existing-environment-boundaries"
+  ],
+  "evidence": {
+    "project": "cfafd83f-fccf-440c-b645-cf5a01dbdd5c",
+    "copied": {
+      "records": 2,
+      "files": 3,
+      "folders": 1,
+      "multiChunkPartsPerEnvironment": 2
+    },
+    "versions": {
+      "first": "2c15b205-e75b-4c86-96eb-1b3776075e28",
+      "second": "9dfff0f6-25e5-47a4-9e83-c94985029626"
+    }
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc",
+    "production-storage-load"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:initial-release-data",
+  "scope": "Chromium, private HTTPS, disposable PostgreSQL, Docker, and a local model fixture; Mac sample uses the existing budget template",
+  "image": "sha256:9932d97715a8abe8c9fc59afe980349629bb016243d3e99f4246c67deefcc7fa",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 40
+  },
+  "regressions": [
+    {
+      "command": "pnpm acceptance:storage",
+      "passed": 14
+    }
+  ],
+  "runningMacWorkbench": {
+    "projectUrl": "http://localhost:64025/?project=0bda2dd3-ccb3-46ab-8d4c-f2f2eec9236b",
+    "publishedUrl": "http://p-0bda2dd3-ccb3-46ab-8d4c-f2f2eec9236b.apps.localhost:64025",
+    "initialRows": 1,
+    "amount": "¥300.00",
+    "scope": "dedicated local budget template and synthetic record"
+  }
+}

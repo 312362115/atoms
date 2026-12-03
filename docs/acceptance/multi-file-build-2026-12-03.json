@@ -1,0 +1,32 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "multi-file-build",
+  "checked": [
+    "isolated-react-build",
+    "typescript-backend-build",
+    "css-json-svg-imports",
+    "sealed-source-and-toolchain",
+    "published-backend-transformation",
+    "persist-after-reload",
+    "add-and-edit-source-modules",
+    "independent-current-and-published-versions",
+    "update-and-data-retention",
+    "build-diagnostic-for-unapproved-import",
+    "failed-build-keeps-live-version",
+    "stable-url-rollback",
+    "rollback-preserves-records",
+    "static-workspace"
+  ],
+  "compiler": "esbuild@0.28.2",
+  "image": "sha256:9139334d3903deaf07b49ea0a748f74b5302f5c3d25ecef6f31e36a9dbbda18e",
+  "notCovered": [
+    "real-model",
+    "linux-runsc-new-toolchain",
+    "production-release"
+  ],
+  "date": "2026-12-03",
+  "scope": "Chromium, disposable PostgreSQL, offline compiler and runtime in Docker, fixture model"
+}

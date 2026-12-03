@@ -1,0 +1,66 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "target": "starter-templates",
+  "status": "passed",
+  "checked": [
+    "empty-workspace-shows-a-real-template-catalog",
+    "catalog-category-search-and-durable-bookmarks",
+    "temperature-template-runs-in-an-isolated-interactive-frame",
+    "checklist-toggle-and-budget-save-use-the-trial-backend",
+    "trial-rows-are-session-scoped-and-cleaned-on-close",
+    "template-creates-and-builds-a-real-version-with-no-model-call",
+    "new-project-keeps-origin-but-does-not-copy-trial-data",
+    "template-project-publishes-a-real-app-with-independent-persistent-data",
+    "agent-can-iterate-from-template-source-and-keep-existing-records",
+    "unpublished-template-project-edit-keeps-the-live-version",
+    "budget-template-builds-with-the-existing-budget-contract",
+    "mobile-catalog-remains-usable-without-horizontal-overflow"
+  ],
+  "evidence": {
+    "project": "d8eeac66-7378-45b1-9f21-32dacb9fc3e0",
+    "version": "6c32a59b-6fab-466d-bd4b-c978ffd50a18",
+    "modified": "4cb20691-ef06-4d3e-9ed9-c227d09d85a4",
+    "budget": "8c76f479-e580-4104-8530-e47e02f7fcdb"
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:templates",
+  "image": "sha256:8cf42aa76d5c37e7af88a64fe238fb21c8def7d54974440baeaa66d3eab3a462",
+  "scope": "Headless Chromium, disposable PostgreSQL, private HTTPS and offline Docker; template creation uses no model, template edit uses a localhost fixture",
+  "regression": {
+    "command": "pnpm acceptance:remix",
+    "passed": 18
+  },
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 26
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/?view=resources",
+    "viewport": 390,
+    "login": true,
+    "coversLoaded": 4,
+    "interactiveTrial": true,
+    "previousAppJobsRetained": true,
+    "scriptErrors": 0,
+    "fullWidthCover": true,
+    "singleLineSearch": true
+  },
+  "checkedLocalModelEndpoints": [
+    {
+      "service": "Ollama",
+      "port": 11434,
+      "status": "connection-refused"
+    },
+    {
+      "service": "LM Studio",
+      "port": 1234,
+      "status": "connection-refused"
+    }
+  ]
+}

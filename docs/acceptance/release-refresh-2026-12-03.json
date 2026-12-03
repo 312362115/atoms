@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "target": "published-release-refresh",
+  "mode": "fixture",
+  "runtime": "docker",
+  "transport": "private-https-self-signed-pinned",
+  "checked": [
+    "online-publication-notice-preserves-existing-frame-and-unsaved-fields",
+    "stale-release-write-cannot-overwrite-live-data",
+    "explicit-retry-reloads-version-at-same-https-address",
+    "failed-version-load-keeps-unsaved-fields",
+    "rollback-is-offered-at-the-existing-address",
+    "unpublished-app-is-removed-from-open-tabs",
+    "republishing-recovers-the-open-tab-and-saved-budget"
+  ],
+  "evidence": {
+    "project": "9e4726b7-ea3e-49ae-a0b1-ad004d639716",
+    "v1": "09eb132c-2997-4669-b30f-17a317637548",
+    "v2": "14d96ae4-b17e-4bf9-a3c5-ef2d7b174f70",
+    "preservedRevision": 1,
+    "modelCalls": 2
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc",
+    "production-https"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:release-refresh",
+  "scope": "Isolated PostgreSQL, Docker Runner, loopback budget fixture, and Chromium with private HTTPS. No changes were made to the Mac 64025 workbench.",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 42
+  },
+  "regression": [
+    {
+      "command": "pnpm acceptance:availability",
+      "checked": [
+        "pause-preserves-release-and-fences-an-in-flight-data-write",
+        "browser-replaces-loaded-app-with-paused-state",
+        "paused-app-refuses-live-document-and-file-api-while-keeping-original-address",
+        "same-pause-request-can-be-retried-idempotently",
+        "jobs-cannot-start-and-their-individual-enabled-settings-survive-pause",
+        "preview-remains-available-and-updating-while-paused-preserves-the-pause",
+        "paused-state-survives-api-restart",
+        "resume-restores-the-same-address-and-data-and-rejects-old-generations",
+        "enabled-jobs-get-a-new-future-slot-and-disabled-jobs-stay-disabled",
+        "running-job-cannot-commit-after-the-app-pauses",
+        "unpublish-clears-pause-and-republish-restores-the-original-data"
+      ]
+    }
+  ],
+  "mobileScreenshot": "release-refresh-mobile-2026-12-03.png"
+}

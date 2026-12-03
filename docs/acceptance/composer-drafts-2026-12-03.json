@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "target": "composer-drafts",
+  "mode": "fixture",
+  "runtime": "docker",
+  "transport": "private-https-self-signed-pinned",
+  "checked": [
+    "homepage-draft-and-references-survive-resource-navigation",
+    "project-and-home-drafts-do-not-mix",
+    "mobile-tabs-history-and-reload-preserve-drafts-and-references",
+    "workflow-and-connector-selection-survive-a-reload",
+    "lost-response-reload-reuses-the-original-request-without-duplicate-task",
+    "successful-submission-clears-only-the-originating-draft",
+    "sign-out-clears-tab-drafts"
+  ],
+  "evidence": {
+    "projectA": "ae90253a-0f9b-452c-8934-72c609194aff",
+    "projectB": "3a1d2bf0-f722-462c-acaa-fb1877ef6d3c",
+    "acceptedTask": "965f0a1a-3ab3-4597-9506-601cb40c044c"
+  },
+  "notCovered": [
+    "external-model",
+    "production-systemd",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:composer-drafts",
+  "scope": "Private HTTPS Chromium tests, disposable PostgreSQL, and loopback model fixtures where needed. The first submission accepted in PostgreSQL had its response deliberately dropped before the browser retried it.",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 42
+  },
+  "regression": [
+    {
+      "command": "pnpm acceptance:models",
+      "checked": [
+        "studio-model-directory-does-not-expose-destinations-or-secrets",
+        "text-model-declines-reference-image-before-dispatch",
+        "explicit-vision-model-and-image-reach-the-selected-provider",
+        "plan-and-approved-build-retain-the-original-model",
+        "queued-followup-retains-its-own-model",
+        "model-choice-is-recorded-on-each-task",
+        "retry-keeps-original-selection",
+        "reloaded-retry-draft-retains-task-and-model-selection",
+        "edit-and-retry-can-change-model-explicitly",
+        "provider-recovery-preserves-model-audit",
+        "scheduled-task-keeps-model-and-displays-it-in-history",
+        "changed-provider-does-not-fall-back-to-another-model"
+      ]
+    },
+    {
+      "command": "pnpm acceptance:race",
+      "checked": [
+        "reloaded-race-draft-keeps-its-models-and-mode",
+        "same-prompt-and-context-reach-three-models-concurrently",
+        "each-model-has-its-own-build-result",
+        "one-browser-check-failure-leaves-two-selectable-results",
+        "completed-race-does-not-create-a-version",
+        "transport-audit-tracks-each-candidate-separately-from-build-validation",
+        "rendered-candidates-can-be-used-side-by-side",
+        "candidate-saves-are-isolated-from-project-and-other-candidates",
+        "only-the-selected-artifact-becomes-version-one",
+        "adoption-excludes-candidate-trial-data-and-requires-explicit-publish",
+        "incremental-race-reuses-the-original-version-and-leaves-it-live",
+        "adopted-candidate-is-recorded-and-other-choices-are-locked",
+        "published-updates-use-the-same-url",
+        "publishing-preserves-both-persisted-data-environments-separately"
+      ]
+    }
+  ],
+  "mobileScreenshot": "composer-draft-mobile-2026-12-03.png"
+}

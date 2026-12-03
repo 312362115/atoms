@@ -1,0 +1,77 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "race-mode",
+  "checked": [
+    "same-prompt-and-context-reach-three-models-concurrently",
+    "each-model-has-its-own-build-result",
+    "one-browser-check-failure-leaves-two-selectable-results",
+    "completed-race-does-not-create-a-version",
+    "rendered-candidates-can-be-used-side-by-side",
+    "candidate-saves-are-isolated-from-project-and-other-candidates",
+    "only-the-selected-artifact-becomes-version-one",
+    "adoption-excludes-candidate-trial-data-and-requires-explicit-publish",
+    "incremental-race-reuses-the-original-version-and-leaves-it-live",
+    "adopted-candidate-is-recorded-and-other-choices-are-locked",
+    "published-updates-use-the-same-url",
+    "publishing-preserves-both-persisted-data-environments-separately"
+  ],
+  "evidence": {
+    "project": "c07263ee-21c5-4d54-94f4-a1713b821ace",
+    "initialRace": "2f358444-6796-4b4b-97a9-c2539ecaac2e",
+    "peakConcurrentRequests": 3,
+    "initialCandidates": [
+      {
+        "id": "7c658559-76a1-4aa6-b08c-f6f230863581",
+        "phase": "ready",
+        "error_code": null,
+        "artifact_hash": "6171b8f4a14b7562b027f5e2faf9f38d9b4ead4b78baeaeaa96c4d1e939e324a",
+        "model_response_hash": "be61f2eb71503ad0911434ab85f66644a3015a19000c14ba46964c1d45e73aa6",
+        "model": "forest"
+      },
+      {
+        "id": "8eadec93-9363-420d-843a-b8c86b91c638",
+        "phase": "ready",
+        "error_code": null,
+        "artifact_hash": "d296f843a091be0c402ea505169f27156f850913713e2e86652e0c1153c42416",
+        "model_response_hash": "1e79b8fd8fcdf8ee93284e84231b69ed7ffdaedb02bf4b9f4d1f259ca2724bf1",
+        "model": "ocean"
+      },
+      {
+        "id": "76766981-336b-4b45-b7f6-425054564c0f",
+        "phase": "failed",
+        "error_code": "BROWSER_CHECK_FAILED",
+        "artifact_hash": null,
+        "model_response_hash": "46937e90bb57b8fe3b7b483f7fe44fdb527826f439b451c0f506573393915910",
+        "model": "broken"
+      }
+    ],
+    "firstVersion": "db072843-7491-478a-8be8-10b45b8710f4",
+    "secondRace": "14a36a3f-85ec-4515-aa72-6ff82dffaa2c",
+    "secondVersion": "52160023-fa46-4d86-bd01-531845e47a09"
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:race",
+  "image": "sha256:9007d2b10cc7dfc9c1b9ee213d64927516dad1687b1cb51cf9240f365e2ddac4",
+  "scope": "Chromium headless, disposable PostgreSQL, offline Docker and three localhost model fixtures",
+  "regression": {
+    "command": "pnpm acceptance:agent",
+    "passed": 22
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025",
+    "viewport": 390,
+    "login": true,
+    "raceSettings": true,
+    "missingModelsExplained": true,
+    "existingBudgetPreview": true,
+    "noSubmissions": true,
+    "scriptErrors": 0
+  }
+}

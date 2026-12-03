@@ -1,0 +1,57 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "github-repository-creation",
+  "checked": [
+    "an-existing-name-never-gets-linked-by-accident",
+    "private-repository-created-from-a-generated-project",
+    "lost-create-response-reconciles-without-creating-twice",
+    "creating-and-linking-have-no-source-write",
+    "new-private-repository-seeds-source-and-entrypoint-manifest-from-the-current-version",
+    "first-push-preserves-the-scaffold-and-excludes-application-records",
+    "first-push-review-remains-usable-on-mobile",
+    "outside-edits-round-trip-through-pull-and-isolated-build",
+    "application-data-is-preserved-across-the-round-trip"
+  ],
+  "evidence": {
+    "project": "bf019910-2218-4bf1-bac7-7c9f9987c63c",
+    "counts": {
+      "creates": 1,
+      "pushes": 1,
+      "archives": 1,
+      "failures": 0
+    },
+    "firstPush": "68df4269115940e3e757c0fbd476284a3542a09f"
+  },
+  "notCovered": [
+    "live-github-credentials",
+    "external-github-create-or-push",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:github-repository",
+  "scope": "Headless Chromium with disposable PostgreSQL, Docker, a local model fixture and a dedicated HTTPS GitHub API fixture",
+  "regressions": [
+    {
+      "command": "pnpm acceptance:github-push",
+      "passed": 6
+    },
+    {
+      "command": "pnpm acceptance:github",
+      "passed": 12
+    }
+  ],
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 35
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/?project=05354f6c-8e5f-4014-9a37-069e269f97c1",
+    "existingPublicProjectPreview": true,
+    "githubWriteControls": false,
+    "scriptErrors": 0,
+    "projectWrites": 0
+  }
+}

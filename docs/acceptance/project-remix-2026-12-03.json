@@ -1,0 +1,73 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "project-remix",
+  "checked": [
+    "historical-version-pinned",
+    "copy-data-rejected-for-history-selection",
+    "blank-by-default",
+    "origin-version-link",
+    "request-idempotency",
+    "current-preview-version-cloned",
+    "worker-restart-retains-copy-request",
+    "copied-data-stays-at-admission-snapshot",
+    "source-artifact-digest-preserved",
+    "new-project-edits-independently",
+    "new-published-address",
+    "independent-application-data-environments",
+    "discover-selects-published-version",
+    "failed-candidate-keeps-new-project-unpublished",
+    "stale-discover-release-rejected",
+    "discover-refreshes-stale-cards",
+    "retry-retains-original-version-and-data",
+    "published-data-copy-isolated"
+  ],
+  "notCovered": [
+    "public-discover",
+    "production-runsc",
+    "real-model"
+  ],
+  "date": "2026-12-03",
+  "scope": "Chromium, disposable PostgreSQL, offline Docker Runner, private workspace, fixture model",
+  "workspaceRegression": {
+    "command": "pnpm acceptance:workspace",
+    "checked": [
+      "isolated-react-build",
+      "typescript-backend-build",
+      "css-json-svg-imports",
+      "sealed-source-and-toolchain",
+      "published-backend-transformation",
+      "persist-after-reload",
+      "add-and-edit-source-modules",
+      "independent-current-and-published-versions",
+      "update-and-data-retention",
+      "build-diagnostic-for-unapproved-import",
+      "failed-build-keeps-live-version",
+      "approved-incremental-build",
+      "paged-version-source-read",
+      "outside-source-path-denied",
+      "repair-uses-candidate-snapshot",
+      "visible-source-tool-activity",
+      "untouched-source-retained",
+      "removed-source-file",
+      "ambiguous-source-change-denied",
+      "incremental-publish-retains-records",
+      "stable-url-rollback",
+      "rollback-preserves-records",
+      "static-workspace"
+    ]
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/",
+    "browser": "Chromium headless",
+    "mobileWidth": 390,
+    "login": true,
+    "remixDialog": true,
+    "explicitDataCopyControl": true,
+    "cancelKeepsSource": true,
+    "noHorizontalOverflow": true,
+    "scriptErrors": 0
+  }
+}

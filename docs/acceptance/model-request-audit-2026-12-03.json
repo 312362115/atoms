@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "target": "agent-model-request-audit",
+  "date": "2026-12-03",
+  "mode": "fixture",
+  "runtime": "docker",
+  "transport": "private-https-self-signed-pinned",
+  "scope": "Chromium, dedicated local PostgreSQL 17, and a loopback model fixture. The existing 64025 workbench kept its original web build.",
+  "browserChecks": [
+    {
+      "command": "pnpm acceptance:replies",
+      "checks": [
+        "browser-shows-real-provider-text-before-the-response-finishes",
+        "durable-draft-survives-a-page-refresh",
+        "completion-replaces-the-draft-with-the-committed-answer",
+        "hidden-reasoning-is-excluded-from-visible-text",
+        "cancel-aborts-the-upstream-response-and-does-not-commit-an-answer",
+        "stopped-draft-remains-readable-after-refresh",
+        "broken-upstream-stream-is-not-retried-or-marked-complete",
+        "json-providers-work-and-interrupted-text-is-not-conversation-history",
+        "model-call-history-tracks-running-cancelled-unknown-and-completed-rounds",
+        "a-tool-response-and-the-final-answer-are-audited-separately-without-exposing-provider-content",
+        "model-call-history-requires-workspace-login-and-stores-provider-usage-when-present",
+        "split-stream-tool-arguments-reach-the-real-project-source-tool",
+        "tool-preamble-is-discarded-and-final-answer-uses-tool-output",
+        "specialist-stream-shows-the-current-role-and-final-independent-replies"
+      ]
+    },
+    {
+      "command": "pnpm acceptance:race",
+      "checks": [
+        "same-prompt-and-context-reach-three-models-concurrently",
+        "each-model-has-its-own-build-result",
+        "one-browser-check-failure-leaves-two-selectable-results",
+        "completed-race-does-not-create-a-version",
+        "transport-audit-tracks-each-candidate-separately-from-build-validation",
+        "rendered-candidates-can-be-used-side-by-side",
+        "candidate-saves-are-isolated-from-project-and-other-candidates",
+        "only-the-selected-artifact-becomes-version-one",
+        "adoption-excludes-candidate-trial-data-and-requires-explicit-publish",
+        "incremental-race-reuses-the-original-version-and-leaves-it-live",
+        "adopted-candidate-is-recorded-and-other-choices-are-locked",
+        "published-updates-use-the-same-url",
+        "publishing-preserves-both-persisted-data-environments-separately"
+      ]
+    },
+    {
+      "entry": "recovery(harness)",
+      "result": {
+        "check": "worker-killed-and-restarted",
+        "status": "passed",
+        "taskId": "de78d92e-d3b3-4245-95f5-f78ad9949499",
+        "modelCalls": 1,
+        "clock": "fixture lease and outbox timestamps advanced",
+        "endState": "failed",
+        "createdVersion": false,
+        "modelRequest": {
+          "id": "f5f6523e-8cfe-4de2-a0dc-6d36f46c2aed",
+          "state": "unknown"
+        }
+      }
+    },
+    {
+      "entry": "mainFlow(harness)",
+      "result": {
+        "status": "passed",
+        "projectId": "31243f23-4345-49f9-86de-2a625ce8829e",
+        "buildTasks": [
+          "f345a7e1-003f-48fb-9fef-2ae2e56ebb7b",
+          "0e906f44-4a86-40e7-9f74-52c8b542e16f"
+        ],
+        "releaseTasks": [
+          "9bca1ace-cb4c-41bf-8c68-0341a57a9485",
+          "0acc059d-262d-4ac4-9c07-a7b86f2605ac",
+          "c0e959be-0ec2-40ad-b7f4-4fa894c4cf14"
+        ],
+        "versions": [
+          "bfa0e747-dad3-4d26-82bb-d4897edd926f",
+          "b826a29b-ee3d-4d38-a4e8-90a02885fe71"
+        ],
+        "modelRequests": [
+          {
+            "id": "443f9f38-dd31-435d-9bbb-a50df8d09630",
+            "task_id": "f345a7e1-003f-48fb-9fef-2ae2e56ebb7b",
+            "model": "acceptance-fixture",
+            "stage": "build",
+            "state": "completed",
+            "result_kind": "answer",
+            "http_status": 200,
+            "response_hash": "e5f5f1b657b6773cd52059cc66384bb820f35bc2a65159606271b07b2241d9e8"
+          },
+          {
+            "id": "970731e1-84ee-4ad6-bbb2-512fed6ef9b4",
+            "task_id": "0e906f44-4a86-40e7-9f74-52c8b542e16f",
+            "model": "acceptance-fixture",
+            "stage": "build",
+            "state": "completed",
+            "result_kind": "answer",
+            "http_status": 200,
+            "response_hash": "08fdca945e768f7cee7f44dc089f33a71bddc4571780535af9043852fa102a8c"
+          }
+        ],
+        "releases": [
+          {
+            "operation": "publish",
+            "generation": 1,
+            "version_id": "bfa0e747-dad3-4d26-82bb-d4897edd926f"
+          },
+          {
+            "operation": "publish",
+            "generation": 2,
+            "version_id": "b826a29b-ee3d-4d38-a4e8-90a02885fe71"
+          },
+          {
+            "operation": "rollback",
+            "generation": 3,
+            "version_id": "bfa0e747-dad3-4d26-82bb-d4897edd926f"
+          }
+        ],
+        "data": [
+          {
+            "environment": "preview",
+            "revision": 1,
+            "row_count": 1
+          },
+          {
+            "environment": "published",
+            "revision": 1,
+            "row_count": 1
+          }
+        ]
+      }
+    }
+  ],
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 42
+  },
+  "mobileScreenshot": "model-request-history-2026-12-03.png",
+  "notCovered": [
+    "configured-real-model",
+    "production-host",
+    "historical-request-backfill"
+  ]
+}

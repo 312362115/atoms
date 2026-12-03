@@ -1,0 +1,57 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "project-data-schema",
+  "checked": [
+    "model-generated-table-is-discoverable-before-its-first-row",
+    "schema-editor-creates-a-real-empty-table-in-a-new-version",
+    "version-check-applies-required-defaults-to-legacy-records",
+    "published-constraint-conflict-keeps-existing-version-and-data",
+    "live-application-reads-defaults-and-rejects-invalid-or-duplicate-data",
+    "preview-and-live-persist-separate-data-after-schema-publish",
+    "rename-and-hide-are-applied-to-the-real-runtime-data-view",
+    "rollback-restores-original-field-names-without-erasing-new-or-old-values",
+    "export-and-reimport-preserve-table-keys-constraints-and-defaults-without-copying-records"
+  ],
+  "evidence": {
+    "project": "b7f6463a-5bb4-470c-bbae-43e84afe491f",
+    "initial": "09079fd9-e5cc-4fc0-85eb-635e03db7d14",
+    "rooms": "95d0f690-6e12-488c-b2aa-017baa682547",
+    "constraints": "0bd237cc-4c48-4835-bb0d-731b7c80e15d",
+    "renamed": "d072bcb5-4f5d-4a2a-95a0-b359cfe4f12f",
+    "imported": "9b9ad1eb-8da1-46c3-9f49-25813d7cc0b6"
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:data-schema",
+  "image": "sha256:5cafae421a4729bbbc4e7550cc24724e51cfe9d79033a695c9b8d755a5ff7b7d",
+  "scope": "Headless Chromium, disposable PostgreSQL, privately pinned HTTPS, offline Docker and localhost model fixture",
+  "regressions": [
+    {
+      "command": "pnpm acceptance:data",
+      "passed": 17
+    },
+    {
+      "command": "pnpm acceptance:import",
+      "passed": 19
+    }
+  ],
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 21
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/?project=ea1f04bf-5a0f-400d-9eca-6bd4aa048d3b",
+    "viewport": 390,
+    "login": true,
+    "importedSample": true,
+    "previewWriteAndWorkbenchRead": true,
+    "schemaVisible": true,
+    "scriptErrors": 0
+  }
+}

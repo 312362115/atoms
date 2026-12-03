@@ -1,0 +1,68 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "application-routes",
+  "checked": [
+    "compiled-named-handlers",
+    "successful-candidate-probes",
+    "current-preview-sdk",
+    "published-sdk",
+    "native-http-contract",
+    "method-and-input-allowlist",
+    "post-read-only",
+    "preview-published-data-isolation",
+    "idempotent-write",
+    "idempotency-key-binding",
+    "concurrent-revision-compare-and-swap",
+    "read-handler-cannot-return-mutations",
+    "failed-candidate-keeps-active-api",
+    "release-generation-fence",
+    "route-manifest-replacement",
+    "historical-routes-use-scratch-data",
+    "rollback-restores-api-and-data",
+    "export-preserves-route-manifest",
+    "standalone-custom-route"
+  ],
+  "first": "3aca5cd3-59df-4add-816a-a890d49196f6",
+  "second": "006a5d2e-7ccb-4b88-9ba4-5c72ea5e77ca",
+  "notCovered": [
+    "real-model",
+    "production-runsc-and-https"
+  ],
+  "scope": "Chromium, disposable PostgreSQL, offline Docker handler execution, SQLite export runtime, fixture model",
+  "image": "sha256:a5416ed92dc207dcb96ab191f41ae71ec79ed9e3d3aec693bd96c9112a857e09",
+  "workspaceRegression": {
+    "command": "pnpm acceptance:local workspace",
+    "status": "passed-local",
+    "passed": [
+      "AC-01",
+      "AC-04",
+      "AC-05",
+      "AC-06",
+      "AC-07",
+      "AC-09",
+      "AC-10",
+      "AC-11",
+      "AC-12",
+      "AC-13",
+      "AC-14",
+      "AC-15",
+      "AC-16",
+      "AC-17",
+      "AC-19",
+      "AC-20"
+    ]
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/",
+    "browser": "Chromium headless",
+    "login": true,
+    "homeNavigation": true,
+    "existingBudgetPreview": true,
+    "releasePanel": true,
+    "existingApplicationOpens": true,
+    "scriptErrors": 0
+  }
+}

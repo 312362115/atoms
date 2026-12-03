@@ -1,0 +1,57 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "published-app-availability",
+  "checked": [
+    "pause-preserves-release-and-fences-an-in-flight-data-write",
+    "browser-replaces-loaded-app-with-paused-state",
+    "paused-app-refuses-live-document-and-file-api-while-keeping-original-address",
+    "same-pause-request-can-be-retried-idempotently",
+    "jobs-cannot-start-and-their-individual-enabled-settings-survive-pause",
+    "preview-remains-available-and-updating-while-paused-preserves-the-pause",
+    "paused-state-survives-api-restart",
+    "resume-restores-the-same-address-and-data-and-rejects-old-generations",
+    "enabled-jobs-get-a-new-future-slot-and-disabled-jobs-stay-disabled",
+    "running-job-cannot-commit-after-the-app-pauses",
+    "unpublish-clears-pause-and-republish-restores-the-original-data"
+  ],
+  "evidence": {
+    "project": "dfc4cbec-2cfb-43d2-a110-a30a3af93572",
+    "versions": {
+      "v1": "161d27aa-4851-4f76-8f92-008f62a9e38d",
+      "v2": "6ed01c59-3720-4156-a45c-4e5cf2c56778"
+    },
+    "generations": {
+      "initial": 1,
+      "paused": 2,
+      "resumed": 4
+    }
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc",
+    "production-traffic"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:availability",
+  "scope": "Headless Chromium with a dedicated PostgreSQL database, private HTTPS, Docker, and a local model fixture",
+  "image": "sha256:9932d97715a8abe8c9fc59afe980349629bb016243d3e99f4246c67deefcc7fa",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 39
+  },
+  "regressions": [
+    {
+      "command": "pnpm acceptance:app-jobs",
+      "passed": 13
+    }
+  ],
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/?project=7af61c49-c687-497e-8bc4-03caee35e899",
+    "pauseControlVisible": true,
+    "existingAppRemainedLive": true,
+    "projectWrites": 0
+  }
+}

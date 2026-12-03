@@ -1,0 +1,68 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "project-messages",
+  "checked": [
+    "saved-feedback-backfilled-once-at-original-event-time",
+    "complete-history-beyond-recent-50",
+    "exact-timestamp-page-ties",
+    "admitted-followup-not-duplicated",
+    "search-empty-state",
+    "literal-search-and-matching-snippet",
+    "focused-old-task-in-context",
+    "neighboring-conversation-windows",
+    "jump-leaves-current-and-published-versions",
+    "removed-queue-message-retained",
+    "earlier-plan-feedback-retained-and-focused",
+    "mobile-history-tab-and-jump",
+    "mobile-search-does-not-overflow",
+    "studio-session-required",
+    "published-session-denied",
+    "other-project-cannot-resolve-message"
+  ],
+  "notCovered": [
+    "real-model",
+    "production-network"
+  ],
+  "date": "2026-12-03",
+  "scope": "Chromium, disposable PostgreSQL, offline Docker Runner, seeded long history, fixture model for real browser submissions",
+  "agentRegression": {
+    "command": "pnpm acceptance:agent",
+    "checked": [
+      "folders",
+      "favorites",
+      "resource-context",
+      "MCP-tool-calls",
+      "planning-revision",
+      "approval-after-refresh",
+      "candidate-repair",
+      "file-tree",
+      "visual-edit",
+      "manual-code-edit",
+      "device-switch",
+      "scheduled-build",
+      "publish",
+      "update",
+      "rollback",
+      "data-retention",
+      "version-thumbnail",
+      "generic-data",
+      "read-only-project-chat",
+      "schedule-edit-and-pause",
+      "standalone-preview",
+      "rename"
+    ]
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/",
+    "browser": "Chromium headless",
+    "mobileWidth": 390,
+    "login": true,
+    "realProjectTimeline": true,
+    "jumpFocused": true,
+    "previewRemainedAvailable": true,
+    "scriptErrors": 0
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "theme-library",
+  "checked": [
+    "theme-library-requires-workbench-session",
+    "featured-filter-and-home-selection",
+    "theme-snapshot-in-model-request",
+    "first-version-uses-theme-on-both-pages",
+    "published-theme-follows-browser-color-scheme",
+    "custom-theme-settings-and-undo-redo",
+    "independent-dark-palette-preview",
+    "direct-apply-without-model",
+    "versioned-theme-does-not-rewrite-source",
+    "development-theme-keeps-live-version",
+    "theme-library-revision-requires-reapply",
+    "stale-theme-write-rejected",
+    "release-uses-theme-on-stable-origin",
+    "published-data-persists-after-theme-update",
+    "theme-json-roundtrip",
+    "applied-snapshot-survives-library-deletion",
+    "project-archive-retains-theme-on-both-pages",
+    "rollback-restores-theme-and-data",
+    "remove-theme-only-changes-the-workbench-version"
+  ],
+  "evidence": {
+    "projectId": "52a4d75d-2816-4759-be8c-e545224bacdb",
+    "buildTask": "f217a58f-d49a-426f-bf4d-da0cdae90333",
+    "firstVersion": "9f098322-a562-44f7-93e5-ee3db2b21d41",
+    "customApplyTask": "1a03703d-5366-454f-99e6-3a53951ee9c5",
+    "customVersion": "d0582d89-52a5-49b9-9db2-18dc170c1bd1",
+    "updatedVersion": "796999b0-39c5-41a0-8ee7-fbd2a76ea548",
+    "importedVersion": "b5d44e8c-0315-4710-b3f0-1743eec74b2d",
+    "rollbackTask": "b4a01c42-1b81-43e1-9315-0602abfac53e",
+    "unthemedVersion": "12211bca-8c3a-4c57-a273-2f963bbcd5d4"
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:themes",
+  "image": "sha256:c6ed770341284b27cbb6c39085ba52396bcc9596e7054100ab4ba96c829908df",
+  "scope": "Chromium headless, disposable PostgreSQL, offline Docker Runner, initial source supplied by fixture, no model configured for theme edits",
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025",
+    "viewport": 390,
+    "login": true,
+    "mobileThemeLibrary": true,
+    "homeThemeSelection": true,
+    "existingBudgetPreview": true,
+    "noThemeWrites": true,
+    "scriptErrors": 0
+  }
+}

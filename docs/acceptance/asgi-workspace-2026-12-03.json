@@ -1,0 +1,92 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "target": "asgi-workspace",
+  "status": "passed",
+  "checked": [
+    "fastapi-wheel-and-lifespan",
+    "sealed-dependency-lock",
+    "wrong-lock-rejected",
+    "fastapi-pydantic-validation",
+    "asgi-preview-postgres",
+    "published-asgi-postgres-isolation",
+    "published-data-survives-reload",
+    "asgi-headers-discarded-by-gateway",
+    "lifespan-shutdown-failure-rejects-candidate",
+    "rollback-restores-asgi-with-data",
+    "asgi-archive-pins-dependency-image",
+    "asgi-export-runs-from-cached-image",
+    "raw-fastapi-detected",
+    "asgi-source-import-rebuilds-with-profile"
+  ],
+  "python": "3.12.3",
+  "fastapi": "0.165.0",
+  "dependencyHash": "67b16d523aa1ce568363ad27b62401f65cdfc4c15fed628202c4cbff65006d5f",
+  "notCovered": [
+    "real-model",
+    "production-runsc",
+    "user-installed-dependencies",
+    "websockets"
+  ],
+  "date": "2026-12-03",
+  "image": "sha256:4329afd709191ca4070368b93cd065ddcd6512e910bf238d5217c5726af51d6a",
+  "scope": "Chromium, disposable PostgreSQL, offline Docker FastAPI runtime, isolated export, fixture model for source generation",
+  "regressions": [
+    {
+      "command": "pnpm acceptance:python",
+      "checked": [
+        "python-multifile-package",
+        "version-bound-python-toolchain",
+        "wsgi-json-routes",
+        "preview-postgres-roundtrip",
+        "published-python-data-isolated",
+        "published-python-postgres-roundtrip",
+        "app-headers-not-forwarded",
+        "invalid-python-never-becomes-version",
+        "python-release-update-and-rollback",
+        "published-records-survive-rollback",
+        "python-export-has-verified-adapter",
+        "exported-python-runs-with-independent-sqlite",
+        "python-and-node-share-runner-without-mixing-backends",
+        "python-zip-reimport-preserves-runtime-and-routes",
+        "python-runtime-visible-in-source"
+      ]
+    },
+    {
+      "command": "pnpm acceptance:import",
+      "checked": [
+        "archive-path-boundary",
+        "local-entry-inferred",
+        "secret-and-generated-files-excluded",
+        "draft-bound-to-session",
+        "accepted-source-survives-worker-start",
+        "consumed-draft-idempotency",
+        "build-needs-no-model",
+        "imported-react-app-interacts",
+        "root-relative-assets-and-readme",
+        "staging-source-released-after-build",
+        "sha256-mismatch-rejected",
+        "export-includes-page-entry-map",
+        "compiled-output-ignored",
+        "reimport-restores-custom-page-and-route",
+        "source-project-business-data-not-imported",
+        "imported-application-publishes-with-its-own-data",
+        "legacy-multipage-preserves-manual-entry-mapping",
+        "failed-import-does-not-create-version",
+        "retry-rebuilds-the-approved-source"
+      ]
+    }
+  ],
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/",
+    "browser": "Chromium headless",
+    "mobileWidth": 390,
+    "login": true,
+    "fastapiDetected": true,
+    "asgiPicker": true,
+    "draftDiscarded": true,
+    "noHorizontalOverflow": true,
+    "scriptErrors": 0
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "preview-diagnostics",
+  "checked": [
+    "published-runtime-does-not-install-workbench-diagnostics",
+    "real-browser-errors-on-specific-preview-page",
+    "bounded-console-with-level-filter-and-redaction",
+    "mobile-console-shows-errors-without-overflow",
+    "explicit-preview-repair-uses-sanitized-context",
+    "fix-build-rechecks-the-interactive-page",
+    "new-version-clears-old-console-entries",
+    "failed-build-persists-redacted-browser-issue-without-version",
+    "repair-starts-from-the-failed-candidate-source",
+    "fixed-candidate-is-checked-before-version-commit",
+    "historical-preview-cannot-enqueue-repair",
+    "explicit-publish-updates-stable-address-and-keeps-postgresql-data"
+  ],
+  "evidence": {
+    "project": "241c68cd-8ded-4d17-95a0-93b0a7adebf5",
+    "firstVersion": "127c6fcf-5085-41e1-92e2-4b020797513a",
+    "previewRepairTask": "50967aca-bde0-4350-ad8d-7a152af95a8f",
+    "previewRepairVersion": "c09a38ea-78a1-4336-96bd-277330dbe6cb",
+    "failedTask": "35087f35-1543-4d63-a065-46bd41ff5dc3",
+    "candidateRepairTask": "dcbe9438-a337-443e-a9c0-842786f66966",
+    "candidateRepairVersion": "18f495b5-9247-463f-948d-c44a427e1152"
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:diagnostics",
+  "image": "sha256:9007d2b10cc7dfc9c1b9ee213d64927516dad1687b1cb51cf9240f365e2ddac4",
+  "scope": "Chromium headless, disposable PostgreSQL, offline Docker, localhost model fixture, actual browser faults",
+  "regression": {
+    "command": "pnpm acceptance:workspace",
+    "passed": 23
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025",
+    "viewport": 390,
+    "login": true,
+    "existingBudgetPreview": true,
+    "console": true,
+    "noRepairWrites": true,
+    "scriptErrors": 0
+  }
+}

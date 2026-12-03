@@ -1,0 +1,67 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "target": "version-comparison-and-continuity",
+  "status": "passed",
+  "checked": [
+    "history-compares-the-right-immutable-versions",
+    "line-numbers-and-content-show-real-replacements",
+    "added-removed-renamed-and-binary-changes-are-distinguishable",
+    "diff-opens-the-exact-read-only-historical-source-file",
+    "search-and-swapping-change-the-comparison-direction",
+    "routes-table-schema-and-jobs-have-readable-configuration-diffs",
+    "pre-publish-review-is-read-only",
+    "reviewed-version-updates-the-same-live-application-and-keeps-data",
+    "mobile-compare-does-not-overflow-the-workbench",
+    "cross-project-version-pair-is-rejected"
+  ],
+  "continuity": [
+    "expired-preview-rejects-writes-and-renews-with-existing-data-during-outage",
+    "upstream-503-preserves-the-current-version-and-records-a-single-failed-attempt",
+    "published-application-can-write-and-reload-while-the-model-is-unavailable",
+    "explicit-retry-builds-a-new-preview-without-changing-the-live-version"
+  ],
+  "evidence": {
+    "project": "c3d6a42e-252f-4a20-943b-a571dc6d4d8f",
+    "base": "d4cfa0a7-5c55-45c7-aeb8-4cec8df6b3ee",
+    "target": "3a28fa0a-732b-4857-80f5-1c2df3419a31",
+    "continuity": {
+      "failedTask": "8e51f8a4-daeb-4c5b-ab81-ab0481668a19",
+      "retryTask": "ca31a90e-5bfc-4e42-866c-e373d8f61cdd",
+      "recoveredVersion": "809c4b25-b93b-4f33-a395-ac00f77b7938",
+      "failedPhase": "generating",
+      "failedCode": "TASK_FAILED"
+    }
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:compare",
+  "image": "sha256:8cf42aa76d5c37e7af88a64fe238fb21c8def7d54974440baeaa66d3eab3a462",
+  "scope": "Headless Chromium, disposable PostgreSQL, private HTTPS and offline Docker; regression tests use a loopback model fixture",
+  "continuitySetup": {
+    "providerUnavailableStatus": 503,
+    "previewExpiry": "advanced only the dedicated preview lease in the test database"
+  },
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 29
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/?project=ea1f04bf-5a0f-400d-9eca-6bd4aa048d3b",
+    "width": 390,
+    "login": true,
+    "legacySourceDiff": true,
+    "horizontalOverflow": false,
+    "projectWrites": 0,
+    "scriptErrors": 0,
+    "normalizedVersionIds": true
+  },
+  "regression": {
+    "command": "pnpm acceptance:messages",
+    "passed": 16
+  }
+}

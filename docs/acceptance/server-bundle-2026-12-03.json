@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "target": "server-bundle-and-runner-image-pinning",
+  "date": "2026-12-03",
+  "schemaRevision": "8913327b9f891d5ca727e43ac6b79c28f8a75cc1a830d1b5c20827eb24a7a602",
+  "candidate": {
+    "archive": "atoms-0.1.0-034e1d97f2da.tar.gz",
+    "version": "0.1.0",
+    "sha256": "88bf1c01e011340a2b8905d8eff2c6b8200607e8d92cd1ee020881ce1644488f",
+    "verifiedFileCount": 184,
+    "sandbox": {
+      "id": "sha256:9932d97715a8abe8c9fc59afe980349629bb016243d3e99f4246c67deefcc7fa",
+      "platform": "linux/arm64"
+    }
+  },
+  "runnerImageChecks": {
+    "command": "pnpm acceptance:runner-image",
+    "checked": [
+      "mutable-local-image-tag-changes-after-runner-is-ready",
+      "running-runner-still-uses-its-original-compiler-image",
+      "recorded-compiler-id-matches-version-and-browser-renders-preview-and-published-app",
+      "new-runner-resolves-new-tag-and-observably-uses-alternate-toolchain"
+    ],
+    "evidence": {
+      "originalImage": "sha256:9932d97715a8abe8c9fc59afe980349629bb016243d3e99f4246c67deefcc7fa",
+      "alternateImage": "sha256:82866a5586109ceea09e6fe942b16467447a5dbd93c07babc44c9603ffc454ea",
+      "storedCompilerImage": "sha256:9932d97715a8abe8c9fc59afe980349629bb016243d3e99f4246c67deefcc7fa",
+      "compiledVersion": "04af89cd-e166-4d8e-8b74-f92de768a566",
+      "successfulBuild": "5b79bd3f-099c-49d5-9252-1b2c74c421b4",
+      "alternateBuild": "7cd94f66-1b05-4392-97d8-034b6ba2e589"
+    }
+  },
+  "bundleChecks": [
+    "checksums for all included runtime files",
+    "clean lockfile-based production dependency installation after extraction",
+    "real Chromium login against the extracted application",
+    "sandbox compilation, preview and private HTTPS publication from extracted files",
+    "Runner rejects a manifest and local image ID mismatch"
+  ],
+  "bundleCompilerResult": {
+    "version": "288e59d6-4205-44e3-b71b-eafa33d34118",
+    "compiler": "sha256:9932d97715a8abe8c9fc59afe980349629bb016243d3e99f4246c67deefcc7fa"
+  },
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 42
+  },
+  "scope": "Mac local API and Worker, Docker linux/arm64 Runner, isolated PostgreSQL, loopback-model fixture and Chromium. The installed graph used the public locked production packages. The original 64025 web build was preserved.",
+  "notCovered": [
+    "production-systemd",
+    "production-runsc",
+    "real-model-generation",
+    "deployment-to-a-target-host"
+  ]
+}

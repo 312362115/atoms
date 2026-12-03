@@ -1,0 +1,45 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "model-connection",
+  "checked": [
+    "anonymous-diagnostic-history-is-denied",
+    "same-submission-uses-one-job",
+    "dialog-reopens-with-active-job-and-restores-focus",
+    "browser-observes-worker-stream-and-selected-request-protocol",
+    "tool-call-format-is-checked-on-mobile",
+    "upstream-authorization-failure-shows-a-fixed-message-and-no-private-body",
+    "dispatched-interruption-is-durable-without-automatic-resubmission",
+    "browser-has-no-uncaught-page-errors"
+  ],
+  "evidence": {
+    "chatCheck": "cdda588c-dfe1-48c0-9d49-34f7defa1da3",
+    "toolsCheck": "e4a43c76-04fe-49ca-9f85-011fd6d7830c"
+  },
+  "notCovered": [
+    "real-provider-models",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:model-connection",
+  "scope": "Isolated work directory, disposable PostgreSQL, headless Chromium, and loopback model provider. The authentication key and upstream error in the test are synthetic.",
+  "mobileScreenshot": "model-connection-mobile-2026-12-03.png",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 42
+  },
+  "regression": [
+    {
+      "command": "pnpm acceptance:models",
+      "passed": 11
+    }
+  ],
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/",
+    "health": 200,
+    "originalWebBuild": true,
+    "connectionCheckDeployed": false
+  }
+}

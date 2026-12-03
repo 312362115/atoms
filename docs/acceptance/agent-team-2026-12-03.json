@@ -1,0 +1,59 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "agent-team",
+  "checked": [
+    "mention-suggestion-enables-team-mode",
+    "mike-plans-and-pauses-for-an-actual-question",
+    "queue-preserves-multiple-agent-addresses",
+    "mike-hands-approved-brief-to-bob-and-alex",
+    "engineer-receives-the-real-architecture-review",
+    "activity-shows-persisted-role-events",
+    "independent-specialists-answer-without-changing-version",
+    "team-auto-build-consults-only-the-chosen-specialist",
+    "team-build-does-not-change-the-live-version",
+    "direct-engineer-mention-skips-team-consultation",
+    "retry-preserves-explicit-agent-after-mode-changes",
+    "scheduled-specialist-request-uses-persisted-team-and-role"
+  ],
+  "evidence": {
+    "project": "b9eddeea-2338-43b3-b5e5-a7579efe5e2b",
+    "initialTask": "483005ca-3970-4259-bee0-86b2d39568cf",
+    "queuedTask": "74f53b2a-7951-4109-8d0c-2c6aba30cf07",
+    "firstVersion": "b9192e59-33c5-441b-8b06-70595dafc8f2",
+    "automaticTask": "80c647ce-f03e-4c99-be62-d12b680133b5",
+    "directRetry": "671cb296-6084-42cf-b739-f09421291c28",
+    "scheduledTask": "4ffb9024-a763-4ba8-b510-576073181414"
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:team",
+  "image": "sha256:9007d2b10cc7dfc9c1b9ee213d64927516dad1687b1cb51cf9240f365e2ddac4",
+  "agents": [
+    "mike",
+    "alex",
+    "emma",
+    "bob",
+    "david"
+  ],
+  "scope": "Chromium headless, disposable PostgreSQL, offline Docker, loopback fixture responses for each Agent stage",
+  "regression": {
+    "command": "pnpm acceptance:agent",
+    "passed": 22
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025",
+    "viewport": 390,
+    "login": true,
+    "mentionPicker": true,
+    "teamPreferenceRetained": true,
+    "existingBudgetPreview": true,
+    "noSubmissions": true,
+    "scriptErrors": 0
+  }
+}

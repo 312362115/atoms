@@ -1,0 +1,319 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed-local",
+  "target": "full-matrix-including-timeout",
+  "cases": [
+    {
+      "case": "AC-01",
+      "status": "passed-fixture",
+      "evidence": {
+        "project": "afbc2930-3bae-4254-99c1-2d28f1747ccc",
+        "taskId": "ce39a7bf-13f6-4433-b604-31c977e9fbda",
+        "blankDisabled": true,
+        "exampleEdited": true
+      }
+    },
+    {
+      "case": "AC-02",
+      "status": "blocked",
+      "evidence": {
+        "fixtureTemperature": "1c94cc4f-9b55-4b27-9c31-6819480552c4",
+        "conversion": [
+          "0 → 32",
+          "-40 → -40"
+        ],
+        "requires": "真实模型"
+      }
+    },
+    {
+      "case": "AC-03",
+      "status": "passed-fixture",
+      "evidence": {
+        "desktopTotal": 120,
+        "mobileDeletionTotal": 60,
+        "emptyAsZero": true,
+        "negativeRejected": true
+      }
+    },
+    {
+      "case": "AC-04",
+      "status": "passed-fixture",
+      "evidence": {
+        "project": "afbc2930-3bae-4254-99c1-2d28f1747ccc",
+        "otherProject": "e8ff617d-5755-45b9-8d73-6f3b1ad6cfc5",
+        "otherTotal": 0,
+        "reopenedOriginal": true
+      }
+    },
+    {
+      "case": "AC-05",
+      "status": "passed-fixture",
+      "evidence": {
+        "versions": [
+          "a40e829f-2af2-4cd4-976a-e5ef4f9dee8a",
+          "b3f71606-1bb9-4fa2-b77b-fe1321da1a06"
+        ],
+        "fixture": true,
+        "mobileColumns": 1,
+        "persistedRowCount": 2
+      }
+    },
+    {
+      "case": "AC-06",
+      "status": "passed-fixture",
+      "evidence": {
+        "sourceTask": "ce39a7bf-13f6-4433-b604-31c977e9fbda",
+        "previewVersion": "a40e829f-2af2-4cd4-976a-e5ef4f9dee8a",
+        "currentVersion": "b3f71606-1bb9-4fa2-b77b-fe1321da1a06",
+        "historyWritesIsolated": true
+      }
+    },
+    {
+      "case": "AC-07",
+      "status": "passed-fixture",
+      "evidence": {
+        "lineage": [
+          {
+            "number": 1,
+            "id": "a40e829f-2af2-4cd4-976a-e5ef4f9dee8a",
+            "restored_from": null
+          },
+          {
+            "number": 2,
+            "id": "b3f71606-1bb9-4fa2-b77b-fe1321da1a06",
+            "restored_from": null
+          },
+          {
+            "number": 3,
+            "id": "f1a485e7-4788-4602-a0ea-856a1df79fb2",
+            "restored_from": "a40e829f-2af2-4cd4-976a-e5ef4f9dee8a"
+          },
+          {
+            "number": 4,
+            "id": "5ed59d41-d530-4bbb-ba0e-4973091206d5",
+            "restored_from": "b3f71606-1bb9-4fa2-b77b-fe1321da1a06"
+          }
+        ],
+        "cancelPreserved": true
+      }
+    },
+    {
+      "case": "AC-08",
+      "status": "passed-fixture",
+      "evidence": {
+        "initial": "199777bc-ef32-43c9-836a-3ac35337f120",
+        "actualFixtureTimeoutMs": 120114,
+        "timeoutTask": "86cdbd1c-7017-4961-a773-40054819ab3c",
+        "timeoutRetry": "e978d484-54dd-4946-aa41-1333ce74e7f5",
+        "failedCheck": "268f427a-729b-47f3-8da8-2d74c2339b26",
+        "checkRetry": "446b1f11-bec4-46b5-9de2-5835ec6cf654",
+        "unconfigured": "99fa4bd7-f0af-4c29-86d2-ad100cc72eb3",
+        "versionsAndSavedDataPreserved": true
+      }
+    },
+    {
+      "case": "AC-09",
+      "status": "passed-fixture",
+      "evidence": {
+        "taskId": "ce39a7bf-13f6-4433-b604-31c977e9fbda",
+        "acceptedTasks": 1,
+        "idempotencyReplay": true,
+        "reloadDuringGeneration": true
+      }
+    },
+    {
+      "case": "AC-10",
+      "status": "passed-fixture",
+      "evidence": {
+        "invalidPasswordRejected": true,
+        "privateProjectRequiresLogin": true,
+        "oldSessionRevoked": true,
+        "appSessionCannotManageRelease": true
+      }
+    },
+    {
+      "case": "AC-11",
+      "status": "passed-fixture",
+      "evidence": {
+        "rejectedTasks": [
+          "6a7921e6-7a26-4827-ac1f-e10aaed4c565",
+          "e204796d-bb92-4522-8b0f-aab0d832727c",
+          "24d659a4-1b52-4290-beba-c0b9399bfd02"
+        ],
+        "verifiedV1": true
+      }
+    },
+    {
+      "case": "AC-12",
+      "status": "passed-fixture",
+      "evidence": {
+        "failed": "ff38e11f-7959-4b67-af62-a9706415376d",
+        "retry": "fa257f1f-ef47-4146-9ec5-2bca0f93a9c4",
+        "added": 1
+      }
+    },
+    {
+      "case": "AC-13",
+      "status": "passed-fixture",
+      "evidence": {
+        "failedRestore": "2da57663-7a78-4f7e-a047-10434da9d04c",
+        "retry": "c83c215d-bbac-4953-b18b-9e4f654d6a0d",
+        "preservedData": true
+      }
+    },
+    {
+      "case": "AC-14",
+      "status": "passed-fixture",
+      "evidence": {
+        "oldValue": 30,
+        "draftValue": 35,
+        "retryValue": 35
+      }
+    },
+    {
+      "case": "AC-15",
+      "status": "passed-fixture",
+      "evidence": {
+        "competingRestore": 409
+      }
+    },
+    {
+      "case": "AC-16",
+      "status": "passed-fixture",
+      "evidence": {
+        "budgetDataPreserved": true,
+        "incompatibleCandidateRejected": true
+      }
+    },
+    {
+      "case": "AC-17",
+      "status": "passed-fixture",
+      "evidence": {
+        "lineCents": [
+          101,
+          235,
+          11
+        ],
+        "totalCents": 347,
+        "categorized": true,
+        "invalidKeepsLastValid": true
+      }
+    },
+    {
+      "case": "AC-18",
+      "status": "blocked",
+      "evidence": {
+        "fixtureRelease": "577f7e5e-905b-45c3-8c38-5fa849f8fba0",
+        "verified": "私有 HTTPS 上的前后端测试产物与 PG 读回",
+        "requires": "真实模型"
+      }
+    },
+    {
+      "case": "AC-19",
+      "status": "passed-fixture",
+      "evidence": {
+        "failed": "16105e51-9ea3-4c77-a6a1-e175018e60ba",
+        "update": "ee25d37b-68da-488d-b811-e4c2e0c74885",
+        "rollback": "c4f2eea0-db54-48ff-b533-f162fac357c3",
+        "stableAddress": true,
+        "preservedData": true
+      }
+    },
+    {
+      "case": "AC-20",
+      "status": "passed-fixture",
+      "evidence": {
+        "independentAppBrowserReadsStoredBudget": true,
+        "previewAndPublishedDataSeparate": true,
+        "unauthenticatedDenied": true
+      }
+    },
+    {
+      "case": "AC-21",
+      "status": "passed-fixture",
+      "evidence": {
+        "queuedAndRunning": true,
+        "browserAndApi": true
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "workbench-task-events",
+      "status": "passed",
+      "taskId": "ce39a7bf-13f6-4433-b604-31c977e9fbda"
+    },
+    {
+      "check": "preview-postgres-and-reload",
+      "status": "passed",
+      "revision": 2,
+      "rows": 2
+    },
+    {
+      "check": "release-candidate-forced-failure",
+      "source": "fixture runner relay"
+    },
+    {
+      "check": "release-panel-states",
+      "status": "passed",
+      "states": [
+        "未发布",
+        "处理中",
+        "失败",
+        "已发布"
+      ],
+      "records": [
+        "首发 V1",
+        "更新 V2",
+        "回滚 V1"
+      ],
+      "times": 3
+    },
+    {
+      "check": "browser-inflight-cancel-keeps-live",
+      "status": "passed",
+      "taskId": "0e36044c-d468-4633-947e-fc82c2542dc9"
+    },
+    {
+      "check": "release-panel-unpublish",
+      "status": "passed",
+      "taskId": "39c45d0a-ff57-49f7-a3a9-b5a477355410",
+      "keptPriorVersionLabel": true
+    },
+    {
+      "check": "static-temperature-preview-and-source",
+      "status": "passed",
+      "taskId": "f12f11cf-df46-4b17-a096-7da3288457a8",
+      "versionId": "1c94cc4f-9b55-4b27-9c31-6819480552c4"
+    },
+    {
+      "check": "queued-and-running-task-cancellation-and-retry",
+      "status": "passed",
+      "tasks": [
+        "122ff1e6-7215-46ce-983c-5b5be9d8ace5",
+        "f66ea9cf-9e77-49e1-9308-c80b57a287fa",
+        "b37a2646-dfb8-4fef-a21f-e3d0076251bd",
+        "b21a7959-d97d-422a-b0ff-65268f9300cd"
+      ],
+      "providerCalls": 1
+    },
+    {
+      "check": "release-candidate-forced-failure",
+      "source": "fixture runner relay"
+    }
+  ],
+  "issues": [],
+  "blockedEnvironments": [
+    "real-model",
+    "Linux/runsc",
+    "production-capacity",
+    "trusted-HTTPS",
+    "off-host-WAL-PITR"
+  ],
+  "runEvidence": {
+    "main": "fixture-2026-12-02T16-38-07-019Z",
+    "timeout": "fixture-2026-12-02T16-42-01-430Z"
+  }
+}

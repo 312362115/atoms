@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-03",
+  "target": "entry-loading",
+  "status": "passed",
+  "baselineArchive": "atoms-0.1.0-2c43017143c6.tar.gz",
+  "measurement": "Uncompressed JavaScript file sizes actually requested by Chromium, three fresh contexts per path, same local fixture and private HTTPS. No latency comparison is inferred.",
+  "measurements": {
+    "login": {
+      "before": {
+        "medianBytes": 506336,
+        "sampleBytes": [
+          506336,
+          506336,
+          506336
+        ],
+        "files": [
+          {
+            "name": "index-DAZIUWJL.js",
+            "bytes": 506336
+          }
+        ]
+      },
+      "after": {
+        "medianBytes": 229417,
+        "sampleBytes": [
+          229417,
+          229417,
+          229417
+        ],
+        "files": [
+          {
+            "name": "index-D6F9fVR5.js",
+            "bytes": 229417
+          }
+        ]
+      },
+      "percentChange": -54.69
+    },
+    "workbench": {
+      "before": {
+        "medianBytes": 508841,
+        "sampleBytes": [
+          508841,
+          508841,
+          508841
+        ],
+        "files": [
+          {
+            "name": "index-DAZIUWJL.js",
+            "bytes": 506336
+          },
+          {
+            "name": "project-index-SDWQDrHI.js",
+            "bytes": 1295
+          },
+          {
+            "name": "published-discovery-PrnszUqm.js",
+            "bytes": 1210
+          }
+        ]
+      },
+      "after": {
+        "medianBytes": 509215,
+        "sampleBytes": [
+          509215,
+          509215,
+          509215
+        ],
+        "files": [
+          {
+            "name": "app-preview-DnNr3tCD.js",
+            "bytes": 10131
+          },
+          {
+            "name": "index-D6F9fVR5.js",
+            "bytes": 229417
+          },
+          {
+            "name": "project-index-Bz7soPvd.js",
+            "bytes": 1295
+          },
+          {
+            "name": "published-discovery-DC1gvsKU.js",
+            "bytes": 1278
+          },
+          {
+            "name": "studio-C3NT2iZT.js",
+            "bytes": 267094
+          }
+        ]
+      },
+      "percentChange": 0.07
+    },
+    "published": {
+      "before": {
+        "medianBytes": 508432,
+        "sampleBytes": [
+          508432,
+          508432,
+          508432
+        ],
+        "files": [
+          {
+            "name": "index-DAZIUWJL.js",
+            "bytes": 506336
+          },
+          {
+            "name": "published-app-DHQy4Pk5.js",
+            "bytes": 2096
+          }
+        ]
+      },
+      "after": {
+        "medianBytes": 241780,
+        "sampleBytes": [
+          241780,
+          241780,
+          241780
+        ],
+        "files": [
+          {
+            "name": "app-preview-DnNr3tCD.js",
+            "bytes": 10131
+          },
+          {
+            "name": "index-D6F9fVR5.js",
+            "bytes": 229417
+          },
+          {
+            "name": "published-app-DnEn6LLq.js",
+            "bytes": 2232
+          }
+        ]
+      },
+      "percentChange": -52.45
+    }
+  },
+  "checked": [
+    "published-sandbox-saves-data-after-real-browser-login",
+    "login-avoids-workbench-and-published-chunks",
+    "published-entry-avoids-the-workbench-chunk",
+    "failed-workbench-chunk-can-be-recovered-by-reload"
+  ],
+  "agentRegression": [
+    "folders",
+    "favorites",
+    "resource-context",
+    "MCP-tool-calls",
+    "planning-revision",
+    "approval-after-refresh",
+    "candidate-repair",
+    "file-tree",
+    "visual-edit",
+    "manual-code-edit",
+    "device-switch",
+    "scheduled-build",
+    "publish",
+    "update",
+    "rollback",
+    "data-retention",
+    "version-thumbnail",
+    "generic-data",
+    "read-only-project-chat",
+    "schedule-target-required-while-picker-loads",
+    "schedule-edit-and-pause",
+    "standalone-preview",
+    "rename"
+  ],
+  "commands": {
+    "measurement": "pnpm acceptance:entry-loading",
+    "agentRegression": "pnpm acceptance:agent"
+  },
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 42
+  },
+  "notCovered": [
+    "production-bandwidth",
+    "real-llm-generation",
+    "production-runsc"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "target": "application-jobs",
+  "status": "passed",
+  "checked": [
+    "model-can-declare-a-job-that-remains-dormant-before-publish",
+    "published-sessions-cannot-operate-the-studio-job-manager",
+    "due-job-runs-without-an-app-browser-request-and-writes-only-published-data",
+    "scheduled-slot-is-consumed-once",
+    "paused-schedule-stays-paused-while-explicit-manual-run-is-accepted",
+    "queued-manual-run-survives-worker-restart",
+    "publishing-while-a-job-is-running-fences-the-previous-generation-write",
+    "new-version-runs-new-code-and-preserves-the-pause-setting",
+    "rollback-restores-the-earlier-job-without-replacing-data-or-address",
+    "failed-handler-preserves-data-and-is-visible-in-history",
+    "run-history-can-page-to-older-records-and-return-to-the-current-page",
+    "zip-retains-versioned-schedule-declarations",
+    "unpublishing-keeps-history-and-stops-future-scheduling"
+  ],
+  "evidence": {
+    "project": "e70e3a40-5c8d-427f-822b-85cd02952a49",
+    "first": "648d29da-1d03-4171-9308-518cc0823c20",
+    "second": "e95535f2-debc-4345-815d-c05b0e91d30e"
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc",
+    "standalone-zip-scheduling"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:app-jobs",
+  "image": "sha256:8cf42aa76d5c37e7af88a64fe238fb21c8def7d54974440baeaa66d3eab3a462",
+  "scope": "Headless Chromium, disposable PostgreSQL, offline Docker, private HTTPS and a localhost model fixture; due slots advanced in the disposable database",
+  "regressions": [
+    {
+      "command": "pnpm acceptance:routes",
+      "passed": 19
+    },
+    {
+      "command": "pnpm acceptance:reminders",
+      "passed": 11
+    }
+  ],
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 26
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/?project=7af61c49-c687-497e-8bc4-03caee35e899",
+    "liveUrl": "http://p-7af61c49-c687-497e-8bc4-03caee35e899.apps.localhost:64025/",
+    "viewport": 390,
+    "login": true,
+    "importedSample": true,
+    "publishedLocally": true,
+    "automaticSchedulePaused": true,
+    "manualRunResult": 1,
+    "liveReadback": true,
+    "scriptErrors": 0
+  }
+}

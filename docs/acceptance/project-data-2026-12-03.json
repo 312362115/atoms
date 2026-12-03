@@ -1,0 +1,56 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "project-data",
+  "checked": [
+    "unpublished-environment-explains-why-live-data-is-unavailable",
+    "actual-app-creates-distinct-preview-and-live-records",
+    "manager-and-csv-read-only-the-selected-environment",
+    "data-inspector-identifies-record-keys-and-fields",
+    "anonymous-and-published-sessions-cannot-read-the-workbench-data-api",
+    "workbench-edits-pass-through-the-same-app-backend",
+    "idempotent-write-replay-does-not-advance-the-data-revision",
+    "stale-data-editor-retains-draft-and-cannot-overwrite-current-rows",
+    "live-browser-reloads-persisted-management-edits",
+    "backend-rejection-never-commits-a-management-edit",
+    "csv-import-and-export-preserve-json-types-and-scope",
+    "data-table-search-and-pagination-use-real-records",
+    "confirmed-delete-affects-only-the-selected-row-and-environment",
+    "unpublishing-rejects-an-open-live-edit-even-at-the-same-data-revision",
+    "republishing-to-the-same-url-preserves-managed-records",
+    "budget-manager-preserves-decimal-types-and-application-calculation",
+    "csv-download-escapes-formula-prefix-without-changing-stored-data"
+  ],
+  "evidence": {
+    "project": "3a658c50-a58a-4054-9ede-115fcc221c76",
+    "version": "8b745d74-7abf-46af-a55c-0b278712c944"
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:data",
+  "image": "sha256:9007d2b10cc7dfc9c1b9ee213d64927516dad1687b1cb51cf9240f365e2ddac4",
+  "scope": "Real headless Chromium, disposable PostgreSQL, private HTTPS, offline Docker and localhost model fixture",
+  "regression": {
+    "command": "pnpm acceptance:routes",
+    "passed": 19
+  },
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 19
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025",
+    "viewport": 390,
+    "login": true,
+    "budgetPreview": true,
+    "previewDataPanel": true,
+    "publishedDataPanel": true,
+    "noSubmissions": true,
+    "scriptErrors": 0
+  }
+}

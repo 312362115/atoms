@@ -1,0 +1,40 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "connector-authorization",
+  "checked": [
+    "consent-denied",
+    "browser-bound-state",
+    "consent-approved",
+    "single-use-callback",
+    "encrypted-storage",
+    "resource-binding",
+    "pkce",
+    "worker-tool-call",
+    "refresh-token-rotation",
+    "concurrent-refresh-deduplication",
+    "provider-revocation-detected",
+    "reauthorization",
+    "local-disconnection",
+    "provider-token-revocation"
+  ],
+  "counts": {
+    "visits": 3,
+    "consents": 2,
+    "denials": 1,
+    "exchanges": 2,
+    "refreshes": 1,
+    "rejectedRefreshes": 1,
+    "toolReads": 3,
+    "revocations": 2,
+    "fixtureErrors": 0
+  },
+  "notCovered": [
+    "external-provider-account",
+    "production-domain"
+  ],
+  "date": "2026-12-03",
+  "scope": "Chromium, temporary PostgreSQL, isolated HTTPS OAuth issuer and MCP endpoint"
+}

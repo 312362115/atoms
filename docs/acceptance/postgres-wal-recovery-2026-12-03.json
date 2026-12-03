@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "target": "postgres-wal-physical-recovery",
+  "mode": "fixture",
+  "runtime": "docker",
+  "transport": "private-https-self-signed-pinned",
+  "checked": [
+    "base-backup-precedes-a-visible-budget-write-recovered-from-wal",
+    "later-wal-is-archived-but-its-budget-write-and-release-are-excluded-at-target",
+    "paused-recovery-matches-workspace-artifact-and-data-digests",
+    "original-https-session-survives-cutover-and-new-writes-stay-on-restored-cluster"
+  ],
+  "evidence": {
+    "projectId": "3fbb438f-5c17-42c4-b7c2-7df72a47158e",
+    "targetTime": "2026-12-03 04:37:39.101588+00:00",
+    "replayTime": "2026-12-03 04:37:38.593749+00",
+    "replayLsn": "0/4001098",
+    "sourceVersionAfterTarget": "25dab413-4880-411a-b849-7629b1358b5e",
+    "restoredVersion": "88bf8b68-3f44-4614-b229-584a5c4dd81b",
+    "restoredRevision": 2,
+    "artifactHash": "a74a6d4e297fb9675365f0c9e018d1c474d325d016d44287d945d7982a969b1c",
+    "rowsSha256": "e379fbad086f354e63c142f4713ffde9b3e9d96f3b61cf70d338e345358dea80",
+    "revisionAfterCutover": 3,
+    "baseBackupMs": 10945,
+    "replayToPauseMs": 1056,
+    "cutoverToBrowserMs": 1589
+  },
+  "notCovered": [
+    "off-host-repository",
+    "pgbackrest-toolchain",
+    "production-rpo-rto",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:recover-wal",
+  "scope": "Two disposable PostgreSQL 17 instances on the same Mac Docker engine, a local archive volume, native pg_basebackup and PostgreSQL WAL replay, a Docker Runner, and Chromium with private HTTPS. No production data or external PostgreSQL instance was used.",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 42
+  }
+}

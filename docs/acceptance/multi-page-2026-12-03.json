@@ -1,0 +1,32 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "multi-page",
+  "checked": [
+    "isolated-page-compilation",
+    "preview-page-selector",
+    "preview-link-navigation",
+    "preview-data-shared",
+    "undeclared-link-inert",
+    "authenticated-subpage-deep-link",
+    "preview-published-data-separation",
+    "published-data-shared",
+    "subpage-refresh-and-browser-back",
+    "all-subpages-checked-before-version-commit",
+    "routes-switch-with-published-version",
+    "removed-route-explicit-error",
+    "rollback-restores-route-and-data",
+    "portable-backend-subpage-and-navigation",
+    "static-archive-offline-relative-navigation"
+  ],
+  "first": "1ae762b6-8c63-4853-bad1-f1a7820a93a3",
+  "second": "b4074ddf-4f0b-4f94-a0d6-9313a03c995d",
+  "notCovered": [
+    "real-model",
+    "production-runsc-and-https"
+  ],
+  "date": "2026-12-03",
+  "scope": "Chromium, disposable PostgreSQL, offline Docker compilation, SQLite export runtime, fixture model"
+}

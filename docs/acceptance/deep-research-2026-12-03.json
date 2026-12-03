@@ -1,0 +1,50 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "deep-research",
+  "checked": [
+    "research-mode-addresses-iris-only",
+    "research-requires-an-authorized-evidence-source",
+    "iris-uses-authorized-read-only-search-tool",
+    "sources-cite-retrieved-pages-and-real-selected-resources",
+    "secret-query-parameters-removed",
+    "research-task-does-not-create-application-version",
+    "downloaded-markdown-contains-audited-citations",
+    "invented-source-id-rejected",
+    "report-resource-reuse-is-idempotent",
+    "research-report-can-ground-follow-up-build-and-publish",
+    "scheduled-research-keeps-sources-and-does-not-change-live-version"
+  ],
+  "evidence": {
+    "project": "6d729ca7-d68a-4ef3-b9a0-8da39b24f56c",
+    "reportTask": "7fa8d61f-3cff-4b81-a28f-cf6bf98ada40",
+    "reportResource": "4e28ad64-881d-47ff-949b-ae4965e1e22b",
+    "builtVersion": "01cee59d-ab66-46c4-9b87-a54a7264e170",
+    "scheduledTask": "f0b29ad6-8f54-4ec0-94a7-970e13e61be9"
+  },
+  "notCovered": [
+    "real-model",
+    "external-search-provider",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:research",
+  "image": "sha256:9007d2b10cc7dfc9c1b9ee213d64927516dad1687b1cb51cf9240f365e2ddac4",
+  "scope": "Chromium headless, disposable PostgreSQL, offline Docker, localhost HTTPS MCP retrieval fixture and localhost model fixture",
+  "regression": {
+    "command": "pnpm acceptance:team",
+    "passed": 12
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025",
+    "viewport": 390,
+    "login": true,
+    "researchMode": true,
+    "irisOnly": true,
+    "existingBudgetPreview": true,
+    "noSubmissions": true,
+    "scriptErrors": 0
+  }
+}

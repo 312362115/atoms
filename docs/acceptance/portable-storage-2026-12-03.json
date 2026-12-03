@@ -1,0 +1,56 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "project-export",
+  "checked": [
+    "anonymous-denied",
+    "published-session-denied",
+    "folder-archive",
+    "project-source-and-compiled-archive",
+    "export-excludes-records-and-credentials",
+    "export-includes-bucket-configuration-and-excludes-live-file-paths-and-bytes",
+    "export-points-to-published-version",
+    "integrity-verification",
+    "standalone-sandbox-backend",
+    "standalone-origin-boundary",
+    "offline-named-bucket-starts-empty-and-accepts-storage-sdk-uploads",
+    "offline-file-download-preserves-the-byte-digest",
+    "local-file-http-routes-require-the-parent-session",
+    "independent-persistence-after-restart",
+    "export-data-isolation",
+    "standalone-file-retained-after-restart-and-can-be-renamed-and-removed",
+    "reimport-restores-private-bucket-names-with-empty-contents",
+    "static-export-opens-without-server",
+    "static-export-runs-an-optional-file-store-without-docker"
+  ],
+  "artifactHash": "9c12bf01ebde57eb2f87ddf02f6cecd767f4fa7aaecd21f8f1ea0a25ab4a54e5",
+  "notCovered": [
+    "real-model",
+    "production-release"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:export",
+  "image": "sha256:d65c260da939fe71cfb1aae99d042a4d5aabb46f1c6f706ed0aa5bb132bbb3e2",
+  "scope": "Headless Chromium, disposable PostgreSQL, privately pinned HTTPS, offline Docker, localhost model fixture and an extracted loopback ZIP runner",
+  "regression": {
+    "command": "pnpm acceptance:storage",
+    "passed": 14
+  },
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 21
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/?project=ea1f04bf-5a0f-400d-9eca-6bd4aa048d3b",
+    "viewport": 390,
+    "login": true,
+    "downloadedCurrentExport": true,
+    "bucketDefinitions": true,
+    "runtimeChecksums": true,
+    "existingAttachmentExcludedFromArchive": true,
+    "existingAttachmentRetained": true,
+    "scriptErrors": 0
+  }
+}

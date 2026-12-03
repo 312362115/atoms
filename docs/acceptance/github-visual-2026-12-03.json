@@ -1,0 +1,63 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "github-visual-assets",
+  "checked": [
+    "replacement-webp-and-webm-are-sealed-and-decode-in-the-published-application",
+    "an-existing-name-never-gets-linked-by-accident",
+    "private-repository-created-from-a-generated-project",
+    "lost-create-response-reconciles-without-creating-twice",
+    "creating-and-linking-have-no-source-write",
+    "new-private-repository-seeds-source-and-entrypoint-manifest-from-the-current-version",
+    "first-push-preserves-the-scaffold-and-excludes-application-records",
+    "first-push-review-remains-usable-on-mobile",
+    "both-managed-media-files-are-listed-in-source-review-and-committed-byte-for-byte",
+    "corrupt-image-and-video-archives-are-rejected-without-advancing-local-or-published-versions",
+    "valid-pull-builds-and-decodes-both-media-assets-without-treating-them-as-source-files",
+    "outside-edits-round-trip-through-pull-and-isolated-build",
+    "application-data-is-preserved-across-the-round-trip"
+  ],
+  "evidence": {
+    "project": "d03bf07e-b7f6-4524-aeab-b1949f21a62c",
+    "assets": {
+      "picture": "dff1d02b24f6721ced703a5a1efcba311d25d36dae9e9aefde9f8086f4ca7104",
+      "movie": "9938224338125a448ad41650a9f541c6cfd9e4a24a20e808c44f88ff40ab4907"
+    },
+    "counts": {
+      "creates": 1,
+      "pushes": 1,
+      "archives": 3,
+      "failures": 0
+    },
+    "firstPush": "165fb9f8f2c444821ad43eb52de56e516f62f6e3"
+  },
+  "notCovered": [
+    "live-github-credentials",
+    "external-github-create-or-push",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:github-visual",
+  "scope": "Headless Chromium, disposable PostgreSQL, local model and isolated HTTPS GitHub API fixtures",
+  "image": "sha256:9932d97715a8abe8c9fc59afe980349629bb016243d3e99f4246c67deefcc7fa",
+  "imageSource": "Built from the existing app-jobs image with the current repository archive inspector",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 36
+  },
+  "regressions": [
+    {
+      "command": "pnpm acceptance:video",
+      "passed": 18
+    }
+  ],
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/",
+    "runnerReady": true,
+    "workerReady": true,
+    "image": "sha256:9932d97715a8abe8c9fc59afe980349629bb016243d3e99f4246c67deefcc7fa",
+    "configuredModel": false
+  }
+}

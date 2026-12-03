@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "target": "model-budget",
+  "mode": "fixture",
+  "runtime": "docker",
+  "transport": "private-https-self-signed-pinned",
+  "checked": [
+    "reservation-precedes-outbound-request",
+    "parallel-workers-share-one-token-budget",
+    "reported-stream-usage-refunds-unused-reservation",
+    "cost-limit-and-missing-billing-reject-before-provider",
+    "model-connection-probe-is-reserved-and-settled",
+    "ambiguous-request-keeps-its-reservation-and-is-not-replayed",
+    "admission-recovers-after-the-old-reservation-ages-out"
+  ],
+  "counts": {
+    "acceptedByProvider": 4,
+    "concurrentWorkers": 2
+  },
+  "results": {
+    "reservedTokens": "102400",
+    "settledTokens": "54",
+    "reservedCostMicros": "219200",
+    "settledCostMicros": "180"
+  },
+  "notCovered": [
+    "actual-provider-prices",
+    "provider-invoice",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:model-budget",
+  "scope": "Two workers, Chromium, a dedicated PostgreSQL 17 database, and a loopback SSE/JSON model fixture. Token usage and prices are synthetic. No external model requests were made.",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 42
+  },
+  "regression": [
+    {
+      "command": "pnpm acceptance:model-connection",
+      "passed": 8
+    }
+  ],
+  "runningMacWorkbench": {
+    "port": 64025,
+    "originalWebBuild": true,
+    "budgetDeployed": false
+  }
+}

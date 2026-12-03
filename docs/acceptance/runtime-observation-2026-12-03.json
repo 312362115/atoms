@@ -1,0 +1,52 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "published-runtime-observation",
+  "checked": [
+    "published-errors-grouped-by-version-code-and-request-with-real-browser-calls",
+    "preview-errors-excluded",
+    "app-session-cannot-read-studio-observations",
+    "payloads-and-application-records-absent-from-durable-observations",
+    "mobile-view-and-editable-repair-draft-do-not-send-a-build",
+    "generation-filter-keeps-old-faults-out-of-a-new-release",
+    "diagnostics-and-application-data-survive-api-restart"
+  ],
+  "evidence": {
+    "ids": {
+      "malformed": "40f8ac5b-edea-480a-b57a-a6e896c41854",
+      "thrown": "ef72e89e-25dd-4867-8b66-dda5eccd0dcc"
+    },
+    "project": "87d98226-8b67-417a-ae1a-e9a38423ac61",
+    "versions": {
+      "first": "4083a6b8-2a55-4ca0-bd60-423db9ef330a",
+      "second": "a6b741b0-4a02-47ea-a8b5-f62227d1597a"
+    }
+  },
+  "notCovered": [
+    "real-model",
+    "production-traffic",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:runtime-observation",
+  "scope": "Headless Chromium, disposable PostgreSQL, private TLS fixture and offline Docker sandbox with synthetic model output",
+  "image": "sha256:9932d97715a8abe8c9fc59afe980349629bb016243d3e99f4246c67deefcc7fa",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 39
+  },
+  "regressions": [
+    {
+      "command": "pnpm acceptance:routes",
+      "passed": 19
+    }
+  ],
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/?project=7af61c49-c687-497e-8bc4-03caee35e899",
+    "existingPublishedApp": true,
+    "observedRequests": 1,
+    "projectWrites": 0
+  }
+}

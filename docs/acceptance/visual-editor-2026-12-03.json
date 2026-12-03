@@ -1,0 +1,70 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "visual-editor",
+  "checked": [
+    "two-pinned-element-edits",
+    "drafts-survive-preview-reload",
+    "text-and-style-preview",
+    "save-without-model",
+    "visual-metadata-bound-to-version-hash",
+    "text-survives-react-rerender",
+    "old-publication-remains-active",
+    "published-editor-output-persists",
+    "published-records-and-interaction-preserved",
+    "exported-visual-configuration",
+    "visual-edits-survive-source-reimport",
+    "clear-one-saved-edit-independently",
+    "missing-target-does-not-create-version",
+    "unapplied-style-does-not-create-version",
+    "rollback-reverts-design-and-keeps-data"
+  ],
+  "notCovered": [
+    "real-model",
+    "production-runsc",
+    "media-replacement-and-theme-library"
+  ],
+  "date": "2026-12-03",
+  "image": "sha256:d3633eadd7fad332193da7a8194e0a9a1e58f5beb2e577e0c7256468ae0225bf",
+  "scope": "Chromium, disposable PostgreSQL, offline Docker Runner, fixture for initial source, no model configuration for visual commits",
+  "agentRegression": {
+    "command": "pnpm acceptance:agent",
+    "checked": [
+      "folders",
+      "favorites",
+      "resource-context",
+      "MCP-tool-calls",
+      "planning-revision",
+      "approval-after-refresh",
+      "candidate-repair",
+      "file-tree",
+      "visual-edit",
+      "manual-code-edit",
+      "device-switch",
+      "scheduled-build",
+      "publish",
+      "update",
+      "rollback",
+      "data-retention",
+      "version-thumbnail",
+      "generic-data",
+      "read-only-project-chat",
+      "schedule-edit-and-pause",
+      "standalone-preview",
+      "rename"
+    ]
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/",
+    "browser": "Chromium headless",
+    "mobileWidth": 390,
+    "login": true,
+    "realProjectVisualDraft": true,
+    "draftDiscarded": true,
+    "noEditWrites": true,
+    "noHorizontalOverflow": true,
+    "scriptErrors": 0
+  }
+}

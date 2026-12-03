@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "target": "operation-status",
+  "mode": "fixture",
+  "runtime": "docker",
+  "transport": "private-https-self-signed-pinned",
+  "checked": [
+    "operation-status-requires-a-workspace-session",
+    "queued-build-remains-visible-without-a-worker",
+    "runtime-capacity-probe-reads-actual-runner-slot-state",
+    "worker-activity-and-claimed-task-update-in-chromium",
+    "mobile-dialog-fits-and-restores-focus",
+    "worker-lease-expires-after-force-stop-while-api-remains-ready",
+    "published-application-session-cannot-access-workbench-operations-and-still-can-save"
+  ],
+  "evidence": {
+    "queuedTask": "3672264c-c946-430a-a436-344650128e59",
+    "maximumRunnerSlots": 5,
+    "observedOccupiedSlots": 2
+  },
+  "notCovered": [
+    "production-host",
+    "production-runsc",
+    "external-observability-system"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:operation-status",
+  "scope": "Dedicated PostgreSQL, local Runner, loopback model fixture, and Chromium through private HTTPS. The original 64025 workbench continued serving its earlier build.",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 42
+  },
+  "mobileScreenshot": "operation-status-mobile-2026-12-03.png"
+}

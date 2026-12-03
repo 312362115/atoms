@@ -1,0 +1,28 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "project-export",
+  "checked": [
+    "anonymous-denied",
+    "published-session-denied",
+    "folder-archive",
+    "project-source-and-compiled-archive",
+    "export-excludes-records-and-credentials",
+    "export-points-to-published-version",
+    "integrity-verification",
+    "standalone-sandbox-backend",
+    "standalone-origin-boundary",
+    "independent-persistence-after-restart",
+    "export-data-isolation",
+    "static-export-opens-without-server"
+  ],
+  "artifactHash": "3b93ddc620d99022734576162abff113cb21df797a25302d046dfc61107edb38",
+  "notCovered": [
+    "real-model",
+    "production-release"
+  ],
+  "date": "2026-12-03",
+  "scope": "Chromium, disposable PostgreSQL, network-disabled Docker, standalone SQLite, fixture model"
+}

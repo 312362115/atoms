@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-03",
+  "runtime": "docker",
+  "browser": "headless Chromium via Playwright",
+  "browserSelection": "In-app Browser skill not listed; selected the repository acceptance harness",
+  "image": "sha256:8cf42aa76d5c37e7af88a64fe238fb21c8def7d54974440baeaa66d3eab3a462",
+  "publicGitHub": {
+    "command": "pnpm acceptance:github --public",
+    "checked": [
+      "public-github-preflight-resolves-real-branch-and-commit",
+      "real-source-archive-builds-and-previews-with-no-model",
+      "relative-image-from-real-repository-decodes-inside-isolated-preview",
+      "committed-project-links-to-the-public-github-source"
+    ],
+    "evidence": {
+      "project": "519671db-05f5-4a54-8709-7dfb9c563563",
+      "original": "4c26cf64-5a97-4381-b085-7ca40bb7193d",
+      "firstRevision": "ce5b1ceef4a83bd7fcb69571a0c8bfbc2e7b4129",
+      "publicRepository": "mdn/beginner-html-site-styled",
+      "sourceFiles": 8
+    }
+  },
+  "locallyHostedPrivateRepository": {
+    "command": "pnpm acceptance:github",
+    "checked": [
+      "allowed-private-repository-only-uses-provisioned-read-token",
+      "identifies-and-displays-a-pinned-commit",
+      "branch-moved-after-preflight-but-first-build-still-uses-confirmed-commit",
+      "no-model-needed-to-import-and-build",
+      "repository-modal-fits-mobile-viewport",
+      "failed-update-preserves-both-version-pointers-and-last-github-commit",
+      "retry-reuses-confirmed-sha-even-after-the-branch-advances",
+      "preview-data-and-published-app-remain-intact",
+      "version-history-stores-the-exact-upstream-commit",
+      "remote-branch-remains-trackable-after-a-successful-pull",
+      "already-current-branch-does-not-create-a-duplicate-version",
+      "archive-redirect-never-receives-api-bearer"
+    ],
+    "evidence": {
+      "project": "0a38f5a4-c1df-4a88-a433-c97f39e28bb7",
+      "original": "7dd14795-6ae6-4979-aa4d-f3267089fd8a",
+      "firstRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "retriedVersion": "73abbc5f-dbf2-4faa-9024-78e248ee71b0",
+      "remoteFixtureCalls": {
+        "metadata": 4,
+        "refs": 4,
+        "archives": 3,
+        "unauthorized": 0,
+        "unexpected": 0
+      }
+    }
+  },
+  "regression": {
+    "command": "pnpm acceptance:import",
+    "passed": 19
+  },
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 32
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/?project=05354f6c-8e5f-4014-9a37-069e269f97c1",
+    "revision": "ce5b1ceef4a83bd7fcb69571a0c8bfbc2e7b4129",
+    "visibleTitle": "Mozilla is cool",
+    "login": true,
+    "renderedPreview": true,
+    "latestBranchRecognized": true,
+    "scriptErrors": 0,
+    "localMediaWidth": 256,
+    "rebuildVersion": "V2",
+    "sourceEdit": "non-executable local rebuild comment"
+  },
+  "pending": [
+    "private-github-production-credential",
+    "github-push",
+    "production-runsc"
+  ]
+}

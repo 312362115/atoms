@@ -1,0 +1,86 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "project-import",
+  "checked": [
+    "archive-path-boundary",
+    "local-entry-inferred",
+    "secret-and-generated-files-excluded",
+    "draft-bound-to-session",
+    "accepted-source-survives-worker-start",
+    "consumed-draft-idempotency",
+    "build-needs-no-model",
+    "imported-react-app-interacts",
+    "root-relative-assets-and-readme",
+    "staging-source-released-after-build",
+    "sha256-mismatch-rejected",
+    "export-includes-page-entry-map",
+    "compiled-output-ignored",
+    "reimport-restores-custom-page-and-route",
+    "source-project-business-data-not-imported",
+    "imported-application-publishes-with-its-own-data",
+    "legacy-multipage-preserves-manual-entry-mapping",
+    "failed-import-does-not-create-version",
+    "retry-rebuilds-the-approved-source"
+  ],
+  "notCovered": [
+    "real-model",
+    "production-runsc",
+    "arbitrary-framework-dependencies"
+  ],
+  "date": "2026-12-03",
+  "scope": "Chromium, disposable PostgreSQL, offline archive inspection and compilation in Docker, fixture model only for the source export",
+  "image": "sha256:3b3ae54d9d798de1d640680c2eb1a840ca2821f37449681c4925d134e7f26c0d",
+  "regressions": [
+    {
+      "command": "pnpm acceptance:export",
+      "checked": [
+        "anonymous-denied",
+        "published-session-denied",
+        "folder-archive",
+        "project-source-and-compiled-archive",
+        "export-excludes-records-and-credentials",
+        "export-points-to-published-version",
+        "integrity-verification",
+        "standalone-sandbox-backend",
+        "standalone-origin-boundary",
+        "independent-persistence-after-restart",
+        "export-data-isolation",
+        "static-export-opens-without-server"
+      ]
+    },
+    {
+      "command": "pnpm acceptance:pages",
+      "checked": [
+        "isolated-page-compilation",
+        "preview-page-selector",
+        "preview-link-navigation",
+        "preview-data-shared",
+        "undeclared-link-inert",
+        "authenticated-subpage-deep-link",
+        "preview-published-data-separation",
+        "published-data-shared",
+        "subpage-refresh-and-browser-back",
+        "all-subpages-checked-before-version-commit",
+        "routes-switch-with-published-version",
+        "removed-route-explicit-error",
+        "rollback-restores-route-and-data",
+        "portable-backend-subpage-and-navigation",
+        "static-archive-offline-relative-navigation"
+      ]
+    }
+  ],
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/",
+    "browser": "Chromium headless",
+    "mobileWidth": 390,
+    "login": true,
+    "runnerInspectedSource": true,
+    "draftDiscarded": true,
+    "noProjectCreated": true,
+    "noHorizontalOverflow": true,
+    "scriptErrors": 0
+  }
+}

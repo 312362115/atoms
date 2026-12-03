@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "target": "deployment-readiness",
+  "mode": "fixture",
+  "runtime": "docker",
+  "transport": "private-https-self-signed-pinned",
+  "checked": [
+    "web-index-and-its-entry-assets-must-exist-and-be-nonempty",
+    "active-api-and-existing-account-remain-live-but-old-schema-is-not-ready",
+    "worker-refuses-old-schema-and-failed-migration-rolls-back-ddl-and-revision",
+    "committed-migration-restores-readiness-without-worker-and-preserves-earlier-revision",
+    "original-account-can-open-projects-in-real-chromium",
+    "worker-processes-new-tasks-after-migration"
+  ],
+  "notCovered": [
+    "production-systemd",
+    "production-runsc",
+    "external-model"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:deployment-readiness",
+  "scope": "Dedicated PostgreSQL 17, Docker Runner, and Chromium through a private HTTPS fixture gateway. The 64025 workbench retained its original web build.",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 42
+  }
+}

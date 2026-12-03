@@ -1,0 +1,310 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "checks": [
+    {
+      "check": "missing-model-failure-survives-reload",
+      "status": "passed",
+      "taskId": "227a5209-e2bc-42af-ac4c-fa48b0920d34"
+    },
+    {
+      "check": "https-session-boundary-and-relogin",
+      "status": "passed"
+    },
+    {
+      "check": "history-preview-source-and-temporary-data",
+      "status": "passed"
+    },
+    {
+      "check": "release-candidate-forced-failure",
+      "source": "fixture runner relay"
+    },
+    {
+      "check": "failed-update-keeps-live-v1",
+      "status": "passed",
+      "taskId": "df1ad6bd-eadb-4d17-9bad-b4c7dd5b0f6f"
+    },
+    {
+      "check": "build-preview-publish-update-rollback",
+      "status": "passed",
+      "projectId": "2d1fcad9-0202-430c-9d3a-9ec4ebee640d",
+      "buildTasks": [
+        "ad8602be-536b-4dcb-ade2-7f227b658a92",
+        "58910764-b8e7-44c2-9e1f-6482cceb7813"
+      ],
+      "releaseTasks": [
+        "ca69e462-d5cf-485c-acc1-bd49695e6542",
+        "246d11d2-8072-4030-887e-bf720a34c91a",
+        "19ffa747-ff07-488e-9f82-bb9483ba093f"
+      ],
+      "versions": [
+        "78430863-690e-451a-a1cb-1c5e07275521",
+        "a71205b8-340c-405f-92e9-be091189a257"
+      ],
+      "calls": [
+        {
+          "task_id": "ad8602be-536b-4dcb-ade2-7f227b658a92",
+          "state": "completed",
+          "response_hash": "87e1b2a36d65bef77b7b2f5e0ed784fada48f288ac7cf4ef500882b1faedddd0"
+        },
+        {
+          "task_id": "58910764-b8e7-44c2-9e1f-6482cceb7813",
+          "state": "completed",
+          "response_hash": "a3bb2ba3a436480d1c8d9be784265a85cde6cf40cdb22a2890a2ae84c43629cf"
+        }
+      ],
+      "releases": [
+        {
+          "operation": "publish",
+          "generation": 1,
+          "version_id": "78430863-690e-451a-a1cb-1c5e07275521"
+        },
+        {
+          "operation": "publish",
+          "generation": 2,
+          "version_id": "a71205b8-340c-405f-92e9-be091189a257"
+        },
+        {
+          "operation": "rollback",
+          "generation": 3,
+          "version_id": "78430863-690e-451a-a1cb-1c5e07275521"
+        }
+      ],
+      "data": [
+        {
+          "environment": "preview",
+          "revision": 1,
+          "row_count": 1
+        },
+        {
+          "environment": "published",
+          "revision": 1,
+          "row_count": 1
+        }
+      ]
+    },
+    {
+      "stages": {
+        "successfulRequestP95Ms": {
+          "authQueryMs": 9,
+          "dataQueryMs": 6,
+          "runnerMs": 389,
+          "queueMs": 0,
+          "guestStartMs": 0,
+          "guestPreparationMs": 603,
+          "executionMs": 382
+        },
+        "outcomes": {
+          "executed": 1,
+          "joined": 19
+        },
+        "preparedExecutions": 1,
+        "warmReadyExecutions": 1,
+        "queueP95MsByOutcome": {
+          "executed": 0,
+          "joined": 0
+        }
+      },
+      "check": "published-reads-during-two-builds",
+      "status": "passed",
+      "requests": 20,
+      "successful": 20,
+      "limitMs": 1000,
+      "p95Ms": 417,
+      "successfulP95Ms": 417,
+      "statuses": {
+        "200": 20
+      },
+      "buildTasks": [
+        "e992d395-52df-4832-848f-bce8a6de3d82",
+        "e8936b65-a96d-43ea-a87f-c29dae78d7af"
+      ],
+      "phasesAtStart": [
+        "checking",
+        "checking"
+      ],
+      "scope": "local HTTPS fixture"
+    },
+    {
+      "check": "simultaneous-project-reads-isolated",
+      "status": "passed",
+      "projectIds": [
+        "2d1fcad9-0202-430c-9d3a-9ec4ebee640d",
+        "d9a97e3e-a1c4-49cd-b408-fe4faa6df6a4"
+      ],
+      "versionIds": [
+        "78430863-690e-451a-a1cb-1c5e07275521",
+        "28f4d75b-e091-45b0-bb00-2597a9c92134"
+      ],
+      "rejectedCrossProjectStatus": 404
+    },
+    {
+      "check": "live-read-write-with-worker-stopped",
+      "status": "passed",
+      "workerStopped": true,
+      "visibleAfterReload": true,
+      "publishedVersion": "78430863-690e-451a-a1cb-1c5e07275521",
+      "generation": 3,
+      "revision": 2
+    },
+    {
+      "check": "isolated-single-read",
+      "status": 200,
+      "ms": 782,
+      "timing": {
+        "authQueryMs": 0.44600000000355067,
+        "dataQueryMs": 0.7104170000020531,
+        "runnerMs": 776.8660000000018,
+        "queueMs": 0,
+        "prepared": true,
+        "warmReady": false,
+        "executionMs": 775.3251669999954,
+        "guestStartMs": 513.2392499999987,
+        "guestPreparationMs": 556.2265000000043,
+        "outcome": "executed",
+        "coalesced": false
+      }
+    },
+    {
+      "stages": {
+        "successfulRequestP95Ms": {
+          "authQueryMs": 1,
+          "dataQueryMs": 1,
+          "runnerMs": 810,
+          "queueMs": 0,
+          "guestStartMs": 558,
+          "guestPreparationMs": 580,
+          "executionMs": 812
+        },
+        "outcomes": {
+          "executed": 1,
+          "joined": 19
+        },
+        "preparedExecutions": 1,
+        "warmReadyExecutions": 0,
+        "queueP95MsByOutcome": {
+          "executed": 0,
+          "joined": 0
+        }
+      },
+      "check": "published-budget-read-capacity",
+      "status": "passed",
+      "requests": 20,
+      "successful": 20,
+      "limitMs": 1000,
+      "p95Ms": 834,
+      "successfulP95Ms": 834,
+      "statuses": {
+        "200": 20
+      },
+      "scope": "local HTTPS fixture, 20 parallel sockets, read-only, Worker stopped",
+      "configuredRuntimeSlots": 5
+    },
+    {
+      "stages": {
+        "successfulRequestP95Ms": {
+          "authQueryMs": null,
+          "dataQueryMs": null,
+          "runnerMs": null,
+          "queueMs": 0,
+          "guestStartMs": 1773,
+          "guestPreparationMs": 1774,
+          "executionMs": 2679
+        },
+        "outcomes": {
+          "executed": 5,
+          "queue-timeout": 12,
+          "queue-full": 8
+        },
+        "preparedExecutions": 1,
+        "warmReadyExecutions": 0,
+        "queueP95MsByOutcome": {
+          "executed": 0,
+          "queue-timeout": 1201,
+          "queue-full": 0
+        }
+      },
+      "check": "runner-overload-and-https-recovery",
+      "status": "passed",
+      "requests": 25,
+      "successful": 5,
+      "limitMs": 1000,
+      "p95Ms": 2610,
+      "successfulP95Ms": 2688,
+      "statuses": {
+        "200": 5,
+        "429": 20
+      },
+      "capacityTarget": "not-met",
+      "recoveryHttpStatus": 200,
+      "scope": "25 independent local Runner reads, then HTTPS budget read"
+    },
+    {
+      "check": "postgres-logical-backup-and-new-database-restore",
+      "status": "passed",
+      "scope": "disposable local PostgreSQL 17 cluster, different source and restored databases",
+      "projectId": "2d1fcad9-0202-430c-9d3a-9ec4ebee640d",
+      "differentDatabase": true,
+      "fixedHttpsAddress": true,
+      "workerStopped": true,
+      "snapshotObservedAt": "2026-12-02T10:17:04.326Z",
+      "postSnapshotWriteObservedAt": "2026-12-02T10:17:05.756Z",
+      "cutoverStartedAt": "2026-12-02T10:17:05.757Z",
+      "applicationVerifiedAt": "2026-12-02T10:17:06.778Z",
+      "backupMs": 84,
+      "restoreMs": 76,
+      "cutoverToBrowserMs": 1021,
+      "archiveBytes": 78944,
+      "archiveSha256": "23565d63f9675cc08c9b98539f078d821bf7c9a486478b732eaea46584b00495",
+      "snapshot": {
+        "workbenchVersion": "a71205b8-340c-405f-92e9-be091189a257",
+        "publishedVersion": "78430863-690e-451a-a1cb-1c5e07275521",
+        "generation": 3,
+        "revision": 2,
+        "rowCount": 2,
+        "rowsSha256": "dc19d4f309db7ebafa15aded1aeb5ae6f199b47a34b0fd6e6ac52050c1a0f7b7"
+      },
+      "sourceAfterSnapshot": {
+        "workbenchVersion": "a71205b8-340c-405f-92e9-be091189a257",
+        "publishedVersion": "78430863-690e-451a-a1cb-1c5e07275521",
+        "generation": 3,
+        "revision": 3,
+        "rowCount": 3,
+        "rowsSha256": "b52c703dda3a908b80d20aa6c48d5e5b38b082599e344af1a73ed5149dc6ca65"
+      },
+      "restored": {
+        "workbenchVersion": "a71205b8-340c-405f-92e9-be091189a257",
+        "publishedVersion": "78430863-690e-451a-a1cb-1c5e07275521",
+        "generation": 3,
+        "revision": 2,
+        "rowCount": 2,
+        "rowsSha256": "dc19d4f309db7ebafa15aded1aeb5ae6f199b47a34b0fd6e6ac52050c1a0f7b7"
+      },
+      "targetAfterNewWrite": {
+        "workbenchVersion": "a71205b8-340c-405f-92e9-be091189a257",
+        "publishedVersion": "78430863-690e-451a-a1cb-1c5e07275521",
+        "generation": 3,
+        "revision": 3,
+        "rowCount": 3,
+        "rowsSha256": "4dd98a9faa95642708c5ea223e50f43584d72adb708127c08ecad86e053d70c7"
+      },
+      "postSnapshotWriteExcluded": true,
+      "restoredAppWriteVerified": true
+    },
+    {
+      "check": "workbench-reentry-and-signout",
+      "status": "passed"
+    }
+  ],
+  "notCovered": [
+    "real-model",
+    "off-host-backup",
+    "wal-pitr",
+    "production-rpo-rto",
+    "production-capacity-with-build-traffic",
+    "production-runsc-isolation",
+    "production-host-https"
+  ]
+}

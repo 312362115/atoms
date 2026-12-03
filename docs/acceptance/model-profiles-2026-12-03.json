@@ -1,0 +1,53 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "model-profiles",
+  "checked": [
+    "studio-model-directory-does-not-expose-destinations-or-secrets",
+    "text-model-declines-reference-image-before-dispatch",
+    "explicit-vision-model-and-image-reach-the-selected-provider",
+    "plan-and-approved-build-retain-the-original-model",
+    "queued-followup-retains-its-own-model",
+    "model-choice-is-recorded-on-each-task",
+    "retry-keeps-original-selection",
+    "edit-and-retry-can-change-model-explicitly",
+    "provider-recovery-preserves-model-audit",
+    "scheduled-task-keeps-model-and-displays-it-in-history",
+    "changed-provider-does-not-fall-back-to-another-model"
+  ],
+  "evidence": {
+    "project": "8c319a9e-eb5c-46a6-af8f-0e83d080e906",
+    "plannedTask": "5c5d0c38-8ef4-41b2-aa00-16cc2daaedde",
+    "queuedTask": "c88402c4-bec3-4e8f-b1e7-106ba5cd5a85",
+    "initialVersion": "7e4251a9-c716-4203-9203-6bc7616ce70f",
+    "changedRetry": "3f7c90f4-aec0-4b31-9b54-c841b5ca16fd",
+    "scheduleTask": "7b1c83a6-7210-4a9b-b0eb-210f1b588bf3",
+    "staleScheduleTask": "cd027c74-d2d2-4a7d-ba58-0b31ec43e4c9"
+  },
+  "notCovered": [
+    "real-provider-models",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:models",
+  "image": "sha256:9007d2b10cc7dfc9c1b9ee213d64927516dad1687b1cb51cf9240f365e2ddac4",
+  "scope": "Chromium headless, disposable PostgreSQL, offline Docker, two loopback OpenAI-compatible model fixtures",
+  "regression": {
+    "command": "pnpm acceptance:agent",
+    "passed": 22
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025",
+    "viewport": 390,
+    "login": true,
+    "homeSelector": true,
+    "chatSelector": true,
+    "scheduleSelector": true,
+    "existingBudgetPreview": true,
+    "registeredModels": 0,
+    "noSubmissions": true,
+    "scriptErrors": 0
+  }
+}

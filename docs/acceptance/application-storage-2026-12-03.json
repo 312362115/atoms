@@ -1,0 +1,59 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "target": "application-storage",
+  "status": "passed",
+  "checked": [
+    "candidate-can-start-with-storage-connected",
+    "browser-app-writes-and-reads-binary-through-the-bridge",
+    "equal-content-retries-are-idempotent-and-do-not-overwrite-a-different-file",
+    "studio-can-create-private-buckets-and-empty-folders",
+    "streamed-download-and-rename-preserve-exact-uploaded-bytes",
+    "nonempty-folder-cannot-be-deleted-through-folder-controls",
+    "published-browser-sees-its-own-attachments-only",
+    "sandbox-download-requires-the-parent-page-control",
+    "anonymous-and-published-sessions-cannot-enter-the-studio-file-manager",
+    "historical-preview-writes-into-its-own-disposable-file-space",
+    "closing-historical-preview-removes-file-bytes",
+    "storage-bridge-rejects-a-stale-published-generation",
+    "fixed-release-url-and-file-bytes-survive-update-and-rollback",
+    "mobile-studio-can-browse-the-published-folder"
+  ],
+  "evidence": {
+    "project": "d75c87e2-b07f-477d-a373-3e9dddf308e9",
+    "first": "f49575fc-f8ea-4b6c-9fe2-3c98b286f54b",
+    "chunked": {
+      "bytes": 2113537,
+      "parts": 3,
+      "sha256": "765343ca20a433fc405797f0df73e3698edd5a22f8b109ae02d670795e964960"
+    },
+    "second": "0d077ae1-9e42-408f-830f-f6802f7a6edc"
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc",
+    "standalone-zip-file-storage"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:storage",
+  "image": "sha256:5cafae421a4729bbbc4e7550cc24724e51cfe9d79033a695c9b8d755a5ff7b7d",
+  "scope": "Headless Chromium, offline Docker, dedicated PostgreSQL, fixed private HTTPS and localhost model fixture",
+  "regression": {
+    "command": "pnpm acceptance:agent",
+    "passed": 22
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/?project=ea1f04bf-5a0f-400d-9eca-6bd4aa048d3b",
+    "viewport": 390,
+    "login": true,
+    "bucket": "inventory-docs",
+    "uploadedSyntheticFile": true,
+    "downloadMatches": true,
+    "separateEnvironments": true,
+    "scriptErrors": 0,
+    "interruptedTransferBytes": 98304,
+    "interruptedTransferLeftNoVisibleObject": true,
+    "retryMatchedBytes": true
+  }
+}

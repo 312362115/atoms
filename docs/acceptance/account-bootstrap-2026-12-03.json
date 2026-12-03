@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "status": "passed",
+  "target": "acceptance-account-bootstrap-recovery",
+  "command": "pnpm acceptance:account-bootstrap",
+  "scope": "A disposable local PostgreSQL 17 instance and a private temporary directory. Chromium used a separate API bound to loopback.",
+  "checks": [
+    "A deferred PostgreSQL constraint trigger rejects the account transaction at COMMIT after the private file has been written.",
+    "The failing command exits unsuccessfully, leaving no account row and a recoverable credential file with mode 0600.",
+    "Credentials exposed to other users or associated with a different account name are rejected without replacing the file.",
+    "Two concurrent attempts create one account and reuse the same original password.",
+    "A repeated initialization preserves the existing account and credential bytes.",
+    "In a separate Chromium smoke test the original credential signs in after recovery, an incorrect password is rejected, and the session survives reload."
+  ],
+  "configurationChecks": [
+    "The systemd initialization unit accepts the shared environment file and an optional migration database override.",
+    "The unit settings keep the single-model API key in the Worker process environment."
+  ],
+  "unitTestsPassed": 42,
+  "originalLocalWorkbenchPort": 64025,
+  "notCovered": ["target-host-systemd-startup", "real-model-generation", "off-host-recovery"]
+}

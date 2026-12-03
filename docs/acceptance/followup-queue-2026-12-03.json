@@ -1,0 +1,32 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "followup-queue",
+  "checked": [
+    "busy-project-admission",
+    "idempotent-queue-replay",
+    "session-required",
+    "reorder-edit-and-remove",
+    "queue-survives-browser-refresh-and-worker-restart",
+    "approval-still-blocks-followups",
+    "version-bound-at-admission",
+    "ordered-sequential-builds",
+    "cancelled-not-executed",
+    "scheduled-job-respects-queue",
+    "expired-followup-never-reaches-model"
+  ],
+  "versionOrder": [
+    "d8330525-69df-45f6-aef9-094123c0fa00",
+    "1312caf8-6e54-4e6d-bcd2-a7eb541ad513",
+    "a916c073-89e3-4fb0-9ba2-1f7e7cc965c8",
+    "8998e787-7d7c-4d49-ad71-7676fa746e6d"
+  ],
+  "notCovered": [
+    "real-model",
+    "production-release"
+  ],
+  "date": "2026-12-03",
+  "scope": "Chromium, disposable PostgreSQL, pg-boss, local Docker sandbox, fixture model"
+}

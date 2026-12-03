@@ -1,0 +1,53 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "project-organization",
+  "checked": [
+    "folder-rename-keeps-assigned-projects",
+    "folder-removal-returns-projects-to-the-root-without-deleting-them",
+    "archive-hides-project-from-active-list-and-keeps-the-live-app-available",
+    "restore-and-rename-preserve-the-live-site-and-data",
+    "dashboard-unpublish-keeps-the-project-and-stops-the-app",
+    "delete-requires-current-project-name-and-rejects-active-builds",
+    "confirmed-delete-retires-hosted-and-system-addresses-and-revokes-preview",
+    "deleted-data-files-and-versions-remain-in-internal-storage"
+  ],
+  "evidence": {
+    "projects": [
+      "51df261e-2249-4dd4-96e5-9179706149a2",
+      "ffaae390-a8a1-40b1-9e01-dd342b27b2c2"
+    ],
+    "versions": {
+      "before": "f598bfce-3b13-42c1-a7c5-507cbaa7f3b2",
+      "after": "0b919606-4196-4b54-9592-3015b29aa8d1"
+    }
+  },
+  "notCovered": [
+    "production-runsc",
+    "external-dns-propagation",
+    "permanent-storage-purge"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:project-organization",
+  "scope": "Separate work directory, Chromium, disposable PostgreSQL, private local HTTPS, Docker, local model fixture; deleted a synthetic project only",
+  "image": "sha256:9932d97715a8abe8c9fc59afe980349629bb016243d3e99f4246c67deefcc7fa",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 40
+  },
+  "regressions": [
+    {
+      "command": "pnpm acceptance:reminders",
+      "passed": 11
+    }
+  ],
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/",
+    "originalWebBuild": true,
+    "health": 200,
+    "newOrganizationDeployed": false
+  },
+  "screenshot": "/tmp/atoms-project-org.V53P74/.data/acceptance-evidence/fixture-2026-12-03T03-12-27-773Z/delete-project-confirmation-mobile.png"
+}

@@ -1,0 +1,50 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "editable-hosted-address",
+  "checked": [
+    "valid-suggestion-and-label-constraints",
+    "reserved-address-is-not-served-before-first-publish",
+    "another-project-cannot-claim-the-same-address",
+    "friendly-and-built-in-addresses-serve-the-same-live-app-data",
+    "both-addresses-keep-separate-host-scoped-sessions",
+    "previously-issued-addresses-and-their-sessions-survive-switching-the-preferred-name",
+    "address-manager-fits-mobile",
+    "update-pause-resume-rollback-and-api-restart-preserve-issued-addresses-and-data",
+    "reverting-to-built-in-preference-keeps-issued-bookmarks-usable"
+  ],
+  "evidence": {
+    "project": "8a8c7f7b-6f43-42ed-8fe3-74534c8a719c",
+    "hosted": [
+      "https://event-budget.apps.atoms.test:59459",
+      "https://events-team.apps.atoms.test:59459"
+    ]
+  },
+  "notCovered": [
+    "external-production-wildcard-dns-and-tls",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:hosted-address",
+  "scope": "Chromium, disposable PostgreSQL, private HTTPS and Docker, plus a dedicated real localhost release using an existing starter template",
+  "image": "sha256:9932d97715a8abe8c9fc59afe980349629bb016243d3e99f4246c67deefcc7fa",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 40
+  },
+  "regressions": [
+    {
+      "command": "pnpm acceptance:domains",
+      "passed": 13
+    }
+  ],
+  "runningMacWorkbench": {
+    "projectUrl": "http://localhost:64025/?project=a4c3e946-21d7-4e28-af33-a7d066ff3e05",
+    "publishedUrl": "http://temperature-demo.apps.localhost:64025",
+    "legacyUrl": "http://p-a4c3e946-21d7-4e28-af33-a7d066ff3e05.apps.localhost:64025",
+    "result": "24.5°C → 76.1°F",
+    "projectType": "dedicated acceptance project created from existing template"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "target": "connector-actions",
+  "status": "passed",
+  "checked": [
+    "pending-tool-parameters-visible",
+    "plan-approval-cannot-authorize-write",
+    "approval-survives-worker-stop",
+    "duplicate-approval-rejected",
+    "duplicate-model-proposal-reuses-confirmed-result",
+    "one-upstream-write",
+    "completed-action-visible",
+    "declined-write-leaves-remote-state-and-resumes-agent",
+    "reconnected-grant-invalidates-old-approval",
+    "invalid-input-rejected-before-review",
+    "expired-action-never-runs",
+    "worker-death-marks-attempt-unknown",
+    "uncertain-write-never-replayed",
+    "dangerous-retry-blocked",
+    "existing-preview-stays-available"
+  ],
+  "notCovered": [
+    "production-connector-provider",
+    "real-model"
+  ],
+  "date": "2026-12-03",
+  "scope": "Chromium, disposable PostgreSQL, loopback HTTPS MCP mutation fixture, fixture model",
+  "regressions": [
+    {
+      "command": "pnpm acceptance:connector-oauth",
+      "checks": [
+        "consent-denied",
+        "browser-bound-state",
+        "consent-approved",
+        "single-use-callback",
+        "encrypted-storage",
+        "resource-binding",
+        "pkce",
+        "worker-tool-call",
+        "refresh-token-rotation",
+        "concurrent-refresh-deduplication",
+        "provider-revocation-detected",
+        "reauthorization",
+        "local-disconnection",
+        "provider-token-revocation"
+      ]
+    },
+    {
+      "command": "pnpm acceptance:agent",
+      "checks": [
+        "folders",
+        "favorites",
+        "resource-context",
+        "MCP-tool-calls",
+        "planning-revision",
+        "approval-after-refresh",
+        "candidate-repair",
+        "file-tree",
+        "visual-edit",
+        "manual-code-edit",
+        "device-switch",
+        "scheduled-build",
+        "publish",
+        "update",
+        "rollback",
+        "data-retention",
+        "version-thumbnail",
+        "generic-data",
+        "read-only-project-chat",
+        "schedule-edit-and-pause",
+        "standalone-preview",
+        "rename"
+      ]
+    }
+  ],
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/",
+    "browser": "Chromium headless",
+    "apiReady": true,
+    "workerReady": true,
+    "login": true,
+    "connectorCatalog": true,
+    "existingBudgetPreview": true,
+    "scriptErrors": 0
+  }
+}

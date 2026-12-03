@@ -1,0 +1,56 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "target": "agent-reply-stream",
+  "status": "passed",
+  "checked": [
+    "browser-shows-real-provider-text-before-the-response-finishes",
+    "durable-draft-survives-a-page-refresh",
+    "completion-replaces-the-draft-with-the-committed-answer",
+    "hidden-reasoning-is-excluded-from-visible-text",
+    "cancel-aborts-the-upstream-response-and-does-not-commit-an-answer",
+    "stopped-draft-remains-readable-after-refresh",
+    "broken-upstream-stream-is-not-retried-or-marked-complete",
+    "json-providers-work-and-interrupted-text-is-not-conversation-history",
+    "split-stream-tool-arguments-reach-the-real-project-source-tool",
+    "tool-preamble-is-discarded-and-final-answer-uses-tool-output",
+    "specialist-stream-shows-the-current-role-and-final-independent-replies"
+  ],
+  "evidence": {
+    "project": "8b818058-890c-4170-aa04-cc77df9337e4",
+    "completed": "d2cd3e60-d779-45bc-afd8-551185324a34",
+    "cancelled": "10447f99-a271-41b8-8587-1d2f85a2f939"
+  },
+  "notCovered": [
+    "real-model",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:replies",
+  "image": "sha256:d65c260da939fe71cfb1aae99d042a4d5aabb46f1c6f706ed0aa5bb132bbb3e2",
+  "scope": "Headless Chromium, disposable PostgreSQL, offline Docker, private HTTPS and a localhost Chat Completions stream fixture",
+  "regressions": [
+    {
+      "command": "pnpm acceptance:connector-actions",
+      "passed": 15
+    },
+    {
+      "command": "pnpm acceptance:team",
+      "passed": 12
+    }
+  ],
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 24
+  },
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025",
+    "viewport": 390,
+    "login": true,
+    "askEntryAndAgentSelector": true,
+    "existingPreview": true,
+    "noSubmissions": true,
+    "scriptErrors": 0
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "date": "2026-12-02",
+  "scope": {
+    "mode": "fixture",
+    "runtime": "Docker on macOS",
+    "transport": "private HTTPS, self-signed SPKI pinned",
+    "database": "dedicated disposable PostgreSQL 17",
+    "build": "pnpm build passed",
+    "capacityAndDisasterRecovery": "previous separate evidence, not rerun"
+  },
+  "result": {
+    "passedFixture": 19,
+    "failedAfterRetest": 0,
+    "blockedRealModel": 2
+  },
+  "cases": [
+    {
+      "case": "AC-01",
+      "status": "passed-fixture",
+      "evidence": {
+        "project": "483c8763-64e1-4401-bce1-326a1513ea06",
+        "taskId": "19cffb2f-f7ea-4913-9665-e11632cbb156",
+        "blankDisabled": true,
+        "exampleEdited": true
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-02",
+      "status": "blocked",
+      "evidence": {
+        "fixtureTemperature": "864acdf2-4394-40b0-aef9-f935eb142034",
+        "conversion": [
+          "0 → 32",
+          "-40 → -40"
+        ],
+        "requires": "真实模型"
+      },
+      "run": "initial"
+    },
+    {
+      "case": "AC-03",
+      "status": "passed-fixture",
+      "evidence": {
+        "desktopTotal": 120,
+        "mobileDeletionTotal": 60,
+        "emptyAsZero": true,
+        "negativeRejected": true
+      },
+      "run": "mobile"
+    },
+    {
+      "case": "AC-04",
+      "status": "passed-fixture",
+      "evidence": {
+        "originalProject": "b0660b46-d748-4ef9-b4d9-f0cd593249d2",
+        "otherProject": "f561d0c0-8b27-4f4d-8e13-ada30d86b33c",
+        "stableVersion": "54ae06d2-59bb-4f55-a58e-78ed566af865",
+        "rowCount": 2,
+        "amountAfterPreviewReload": 120,
+        "amountAfterProjectReopen": 120,
+        "otherAmount": 0
+      },
+      "run": "remaining"
+    },
+    {
+      "case": "AC-05",
+      "status": "passed-fixture",
+      "evidence": {
+        "versions": [
+          "7547b822-e061-4ebb-9eef-585d1385a365",
+          "6b43db4b-f4cd-46f8-836b-eb879297ff94"
+        ],
+        "fixture": true,
+        "mobileColumns": 1,
+        "persistedRowCount": 2
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-06",
+      "status": "passed-fixture",
+      "evidence": {
+        "sourceTask": "19cffb2f-f7ea-4913-9665-e11632cbb156",
+        "previewVersion": "7547b822-e061-4ebb-9eef-585d1385a365",
+        "currentVersion": "6b43db4b-f4cd-46f8-836b-eb879297ff94",
+        "historyWritesIsolated": true
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-07",
+      "status": "passed-fixture",
+      "evidence": {
+        "lineage": [
+          {
+            "number": 1,
+            "id": "7547b822-e061-4ebb-9eef-585d1385a365",
+            "restored_from": null
+          },
+          {
+            "number": 2,
+            "id": "6b43db4b-f4cd-46f8-836b-eb879297ff94",
+            "restored_from": null
+          },
+          {
+            "number": 3,
+            "id": "c9e407e4-4aa1-4bb2-8969-3d086ef93582",
+            "restored_from": "7547b822-e061-4ebb-9eef-585d1385a365"
+          },
+          {
+            "number": 4,
+            "id": "445f5f6e-a543-4d77-aa92-cfe36ed49a2a",
+            "restored_from": "6b43db4b-f4cd-46f8-836b-eb879297ff94"
+          }
+        ],
+        "cancelPreserved": true
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-08",
+      "status": "passed-fixture",
+      "run": [
+        "timeout",
+        "remaining"
+      ],
+      "evidence": {
+        "configuredTimeoutMs": 120000,
+        "timeoutAndCandidateFailureAssertions": "timeout 分支执行到最后的缺配置文案断言，已通过前置超时原因、旧版/预算保留与两个显式重试断言。未记录单任务实际耗时。",
+        "unconfigured": {
+          "check": "unconfigured-model-error-and-old-budget",
+          "status": "passed",
+          "taskId": "5263e051-1d3d-4130-8048-b4756ac1b704",
+          "explicitCode": "MODEL_NOT_CONFIGURED",
+          "previewStillUsable": true,
+          "oldRowsPreserved": true
+        }
+      }
+    },
+    {
+      "case": "AC-09",
+      "status": "passed-fixture",
+      "evidence": {
+        "taskId": "19cffb2f-f7ea-4913-9665-e11632cbb156",
+        "acceptedTasks": 1,
+        "idempotencyReplay": true,
+        "reloadDuringGeneration": true
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-10",
+      "status": "passed-fixture",
+      "evidence": {
+        "invalidPasswordRejected": true,
+        "privateProjectRequiresLogin": true,
+        "oldSessionRevoked": true,
+        "appSessionCannotManageRelease": true
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-11",
+      "status": "passed-fixture",
+      "evidence": {
+        "rejectedTasks": [
+          "9c29a600-8355-48e4-b49e-c0550696df5a",
+          "86440bd7-d55a-4b23-8c59-05a1dfb376be",
+          "3062311b-b48d-4d0b-bdff-e728da10ceb8"
+        ],
+        "verifiedV1": true
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-12",
+      "status": "passed-fixture",
+      "evidence": {
+        "failed": "c1768ae1-fd5e-464b-90ef-6bdb9066c16d",
+        "retry": "70d5917e-e9cb-4eeb-942e-9dea75688048",
+        "added": 1
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-13",
+      "status": "passed-fixture",
+      "evidence": {
+        "failedRestore": "153569f9-64db-40fd-b741-ee46d49b4e93",
+        "retry": "f0b615bf-5426-46fe-be75-dd9250cb89b8",
+        "preservedData": true
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-14",
+      "status": "passed-fixture",
+      "evidence": {
+        "oldValue": 30,
+        "draftValue": 35,
+        "retryValue": 35
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-15",
+      "status": "passed-fixture",
+      "evidence": {
+        "competingRestore": 409
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-16",
+      "status": "passed-fixture",
+      "evidence": {
+        "budgetDataPreserved": true,
+        "incompatibleCandidateRejected": true
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-17",
+      "status": "passed-fixture",
+      "evidence": {
+        "lineCents": [
+          101,
+          235,
+          11
+        ],
+        "totalCents": 347,
+        "categorized": true,
+        "invalidKeepsLastValid": true
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-18",
+      "status": "blocked",
+      "evidence": {
+        "fixtureRelease": "fac2fb0b-9ef4-46f6-903e-5fde2456c4c9",
+        "verified": "私有 HTTPS 上的前后端测试产物与 PG 读回",
+        "requires": "真实模型"
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-19",
+      "status": "passed-fixture",
+      "evidence": {
+        "failed": "31124175-0cce-4df1-801c-9bb634662fed",
+        "update": "f4a80c3a-bea0-4f47-94b2-ac32aeb1e27d",
+        "rollback": "0f100f59-d03a-430b-9c91-ede3999eac0c",
+        "stableAddress": true,
+        "preservedData": true
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-20",
+      "status": "passed-fixture",
+      "evidence": {
+        "independentAppBrowserReadsStoredBudget": true,
+        "previewAndPublishedDataSeparate": true,
+        "unauthenticatedDenied": true
+      },
+      "run": "workspace"
+    },
+    {
+      "case": "AC-21",
+      "status": "passed-fixture",
+      "run": [
+        "initial",
+        "workspace"
+      ],
+      "evidence": {
+        "queuedAndRunning": {
+          "check": "queued-and-running-task-cancellation-and-retry",
+          "status": "passed",
+          "tasks": [
+            "55a0127f-ac84-44ca-a159-d971b54d519f",
+            "ef757280-f02d-455c-9d96-0d048daf62e1",
+            "4bbd2d86-c44b-4ebd-a296-f42b6de957c0",
+            "a2acf98c-01c3-419d-a7c4-9885d13d5eb8"
+          ],
+          "providerCalls": 1
+        },
+        "inflightUi": {
+          "check": "browser-inflight-cancel-keeps-live",
+          "status": "passed",
+          "taskId": "a4e5cd5f-330b-48f0-9ac5-4b6c39c12d4d"
+        }
+      }
+    }
+  ],
+  "passedWorkspaceChecks": [
+    {
+      "check": "workbench-task-events",
+      "status": "passed",
+      "taskId": "19cffb2f-f7ea-4913-9665-e11632cbb156"
+    },
+    {
+      "check": "preview-postgres-and-reload",
+      "status": "passed",
+      "revision": 1,
+      "rows": 2
+    },
+    {
+      "check": "release-panel-states",
+      "status": "passed",
+      "states": [
+        "未发布",
+        "处理中",
+        "失败",
+        "已发布"
+      ],
+      "records": [
+        "首发 V1",
+        "更新 V2",
+        "回滚 V1"
+      ],
+      "times": 3
+    },
+    {
+      "check": "browser-inflight-cancel-keeps-live",
+      "status": "passed",
+      "taskId": "a4e5cd5f-330b-48f0-9ac5-4b6c39c12d4d"
+    },
+    {
+      "check": "release-panel-unpublish",
+      "status": "passed",
+      "taskId": "de29023d-2ae2-4c20-87d4-8c2824270042",
+      "keptPriorVersionLabel": true
+    }
+  ],
+  "runs": {
+    "initial": {
+      "report": ".data/acceptance-evidence/fixture-2026-12-02T12-15-45-251Z/report.json",
+      "status": "failed",
+      "issues": [
+        {
+          "case": "workspace",
+          "error": "任务终态：{\"id\":\"c4f3736b-64c5-4eb0-a41c-fa44d17cd247\",\"phase\":\"failed\",\"output_version\":null,\"failed_phase\":\"checking\",\"retry_of\":null,\"error_code\":\"TASK_FAILED\"}\n+ actual - expected\n\n+ 'failed'\n- 'succeeded'\n"
+        }
+      ]
+    },
+    "mobile": {
+      "report": ".data/acceptance-evidence/fixture-2026-12-02T12-17-49-971Z/report.json",
+      "status": "failed",
+      "issues": [
+        {
+          "case": "workspace",
+          "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('iframe').contentFrame().locator('[data-atoms-total]').filter({ hasText: '¥120.00' }).first() to be visible\u001b[22m\n\u001b[2m    58 × locator resolved to hidden <p data-atoms-total=\"\">¥120.00</p>\u001b[22m\n"
+        }
+      ]
+    },
+    "timeout": {
+      "report": ".data/acceptance-evidence/fixture-2026-12-02T12-18-40-825Z/report.json",
+      "status": "failed",
+      "issues": [
+        {
+          "case": "AC-08",
+          "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('模型尚未配置，请配置模型后重试', { exact: true }) to be visible\u001b[22m\n"
+        }
+      ]
+    },
+    "workspace": {
+      "report": ".data/acceptance-evidence/fixture-2026-12-02T12-19-27-816Z/report.json",
+      "status": "failed",
+      "issues": [
+        {
+          "case": "AC-04",
+          "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('iframe[title=\"应用预览\"]').contentFrame().locator('[data-atoms-total]').filter({ hasText: '¥3.47' }).first() to be visible\u001b[22m\n"
+        }
+      ]
+    },
+    "remaining": {
+      "report": ".data/acceptance-evidence/fixture-2026-12-02T12-23-02-003Z/report.json",
+      "status": "passed-local",
+      "issues": []
+    }
+  },
+  "corrections": [
+    "预算候选原先加载 about:blank，没有工作台的安全上下文。改为由 Playwright 拦截提供合成 HTTPS 文档，沙箱仍禁用网络。直接预算候选复测返回 checked:true。",
+    "移动端复测先切换到应用与源码面板。集中验收的预算重开与项目隔离使用确认已落库的独立数据。缺模型提示按实际阶段前缀断言。"
+  ],
+  "productionBlocked": [
+    "authorized real model endpoint and configuration",
+    "Linux/runsc and heterogeneous-session load",
+    "production private HTTPS with trusted certificate",
+    "off-host PostgreSQL WAL/PITR and RPO/RTO"
+  ],
+  "screenshots": {
+    "mobileBudget": ".data/acceptance-evidence/fixture-2026-12-02T12-17-49-971Z/budget-mobile.png",
+    "desktopBudget": ".data/acceptance-evidence/fixture-2026-12-02T12-19-27-816Z/budget-desktop.png",
+    "failedRelease": ".data/acceptance-evidence/fixture-2026-12-02T12-19-27-816Z/release-failure.png",
+    "releaseHistory": ".data/acceptance-evidence/fixture-2026-12-02T12-19-27-816Z/release-history.png"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "media-remake",
+  "checked": [
+    "selected-image-and-instruction-reach-configured-workflow",
+    "idempotent-browser-admission",
+    "lost-submit-response-survives-worker-restart",
+    "reload-resumes-the-same-job-without-double-submit",
+    "published-session-cannot-read-remake-jobs",
+    "generated-image-needs-explicit-preview-and-save",
+    "image-result-sealed-on-its-own-version",
+    "queued-and-running-cancellation-targets-only-the-user-job",
+    "cancelled-and-failed-job-write-no-resource",
+    "failed-video-can-retry-with-same-source",
+    "generated-video-plays-and-seals-through-existing-version-flow",
+    "published-app-keeps-address-and-uses-both-generated-assets"
+  ],
+  "evidence": {
+    "project": "98315309-fea2-497b-9f4c-51d07db19b23",
+    "sourceVersion": "0a1c9467-10f7-4bc3-9eee-5e57c98b3e82",
+    "imageTask": "d8bc70d5-0516-4e1e-b15f-3ef3a7d70c99",
+    "imageVersion": "e8e2978c-9255-422c-a365-8ed6c2ccda45",
+    "cancelledTask": "66901532-dc86-43e3-bd80-8ebfd313f3a4",
+    "videoTask": "737dc71f-ee63-4757-9f0c-4b7bbc06e0be",
+    "videoVersion": "8d9fb389-76ee-4462-ae4c-9222a7562dd2"
+  },
+  "notCovered": [
+    "real-comfyui-models",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:media-remake",
+  "image": "sha256:9007d2b10cc7dfc9c1b9ee213d64927516dad1687b1cb51cf9240f365e2ddac4",
+  "scope": "Chromium headless, disposable PostgreSQL, offline Docker normalization, loopback ComfyUI API fixture for generated outputs and task lifecycle",
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025",
+    "viewport": 390,
+    "login": true,
+    "existingBudgetPreview": true,
+    "mediaRemakesApi": true,
+    "mediaProviderConfigured": false,
+    "noRemakeWrites": true,
+    "scriptErrors": 0
+  }
+}

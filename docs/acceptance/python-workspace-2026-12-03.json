@@ -1,0 +1,97 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "python-workspace",
+  "checked": [
+    "python-multifile-package",
+    "version-bound-python-toolchain",
+    "wsgi-json-routes",
+    "preview-postgres-roundtrip",
+    "published-python-data-isolated",
+    "published-python-postgres-roundtrip",
+    "app-headers-not-forwarded",
+    "invalid-python-never-becomes-version",
+    "python-release-update-and-rollback",
+    "published-records-survive-rollback",
+    "python-export-has-verified-adapter",
+    "exported-python-runs-with-independent-sqlite",
+    "python-and-node-share-runner-without-mixing-backends",
+    "python-zip-reimport-preserves-runtime-and-routes",
+    "python-runtime-visible-in-source"
+  ],
+  "python": "3.12.3",
+  "notCovered": [
+    "real-model",
+    "production-runsc",
+    "third-party-python-frameworks"
+  ],
+  "date": "2026-12-03",
+  "image": "sha256:5b19ca7153b16b831a040e2adca160ca854efed6956a3270ed81831eabda7d42",
+  "scope": "Chromium, disposable PostgreSQL, isolated Docker WSGI runtime, independent SQLite export, fixture model for source generation",
+  "regressions": [
+    {
+      "command": "pnpm acceptance:workspace",
+      "checked": [
+        "isolated-react-build",
+        "typescript-backend-build",
+        "css-json-svg-imports",
+        "sealed-source-and-toolchain",
+        "published-backend-transformation",
+        "persist-after-reload",
+        "add-and-edit-source-modules",
+        "independent-current-and-published-versions",
+        "update-and-data-retention",
+        "build-diagnostic-for-unapproved-import",
+        "failed-build-keeps-live-version",
+        "approved-incremental-build",
+        "paged-version-source-read",
+        "outside-source-path-denied",
+        "repair-uses-candidate-snapshot",
+        "visible-source-tool-activity",
+        "untouched-source-retained",
+        "removed-source-file",
+        "ambiguous-source-change-denied",
+        "incremental-publish-retains-records",
+        "stable-url-rollback",
+        "rollback-preserves-records",
+        "static-workspace"
+      ]
+    },
+    {
+      "command": "pnpm acceptance:import",
+      "checked": [
+        "archive-path-boundary",
+        "local-entry-inferred",
+        "secret-and-generated-files-excluded",
+        "draft-bound-to-session",
+        "accepted-source-survives-worker-start",
+        "consumed-draft-idempotency",
+        "build-needs-no-model",
+        "imported-react-app-interacts",
+        "root-relative-assets-and-readme",
+        "staging-source-released-after-build",
+        "sha256-mismatch-rejected",
+        "export-includes-page-entry-map",
+        "compiled-output-ignored",
+        "reimport-restores-custom-page-and-route",
+        "source-project-business-data-not-imported",
+        "imported-application-publishes-with-its-own-data",
+        "legacy-multipage-preserves-manual-entry-mapping",
+        "failed-import-does-not-create-version",
+        "retry-rebuilds-the-approved-source"
+      ]
+    }
+  ],
+  "legacyImportDraftCompatible": true,
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/",
+    "browser": "Chromium headless",
+    "login": true,
+    "pythonImportRecognized": true,
+    "draftDiscarded": true,
+    "existingNodePreview": true,
+    "scriptErrors": 0
+  }
+}

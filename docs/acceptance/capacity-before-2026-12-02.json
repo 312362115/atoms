@@ -1,0 +1,206 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed-with-capacity-gap",
+  "checks": [
+    {
+      "check": "missing-model-failure-survives-reload",
+      "status": "passed",
+      "taskId": "e20cac17-d36e-4335-a7fe-41a4949b4c6f"
+    },
+    {
+      "check": "https-session-boundary-and-relogin",
+      "status": "passed"
+    },
+    {
+      "check": "history-preview-source-and-temporary-data",
+      "status": "passed"
+    },
+    {
+      "check": "release-candidate-forced-failure",
+      "source": "fixture runner relay"
+    },
+    {
+      "check": "failed-update-keeps-live-v1",
+      "status": "passed",
+      "taskId": "3cf7ac19-347e-4c12-bad0-c351f899e038"
+    },
+    {
+      "check": "build-preview-publish-update-rollback",
+      "status": "passed",
+      "projectId": "bccf9894-c052-4615-aa67-ca94cfe7519d",
+      "buildTasks": [
+        "f1c72516-c377-40c2-87df-89c91c9100b9",
+        "7530dbcf-6167-49ca-8b0f-7d2fbb4aedc9"
+      ],
+      "releaseTasks": [
+        "c7c18bc1-cc4e-4b57-8f3a-79430bf9cb2c",
+        "4820dd37-31a0-46a2-b379-b494e8e5fcd5",
+        "92cfa3f3-e5b9-4e69-979d-8f9b8dda0a54"
+      ],
+      "versions": [
+        "5495d8b8-a007-49bd-98c1-be658b9e6eb2",
+        "123fa8b9-24a0-4953-94d9-54f3d00f24e4"
+      ],
+      "calls": [
+        {
+          "task_id": "f1c72516-c377-40c2-87df-89c91c9100b9",
+          "state": "completed",
+          "response_hash": "87e1b2a36d65bef77b7b2f5e0ed784fada48f288ac7cf4ef500882b1faedddd0"
+        },
+        {
+          "task_id": "7530dbcf-6167-49ca-8b0f-7d2fbb4aedc9",
+          "state": "completed",
+          "response_hash": "a3bb2ba3a436480d1c8d9be784265a85cde6cf40cdb22a2890a2ae84c43629cf"
+        }
+      ],
+      "releases": [
+        {
+          "operation": "publish",
+          "generation": 1,
+          "version_id": "5495d8b8-a007-49bd-98c1-be658b9e6eb2"
+        },
+        {
+          "operation": "publish",
+          "generation": 2,
+          "version_id": "123fa8b9-24a0-4953-94d9-54f3d00f24e4"
+        },
+        {
+          "operation": "rollback",
+          "generation": 3,
+          "version_id": "5495d8b8-a007-49bd-98c1-be658b9e6eb2"
+        }
+      ],
+      "data": [
+        {
+          "environment": "preview",
+          "revision": 1,
+          "row_count": 1
+        },
+        {
+          "environment": "published",
+          "revision": 1,
+          "row_count": 1
+        }
+      ]
+    },
+    {
+      "check": "live-read-write-with-worker-stopped",
+      "status": "passed",
+      "workerStopped": true,
+      "visibleAfterReload": true,
+      "publishedVersion": "5495d8b8-a007-49bd-98c1-be658b9e6eb2",
+      "generation": 3,
+      "revision": 2
+    },
+    {
+      "check": "isolated-single-read",
+      "status": 200,
+      "ms": 892,
+      "timing": {
+        "authQueryMs": 1.1712919999990845,
+        "dataQueryMs": 1.345166999999492,
+        "runnerMs": 876.5489999999991,
+        "queueMs": 0,
+        "guestStartMs": 609.9448330000014,
+        "executionMs": 872.6662910000014,
+        "outcome": "executed"
+      }
+    },
+    {
+      "stages": {
+        "successfulRequestP95Ms": {
+          "authQueryMs": 1,
+          "dataQueryMs": 1,
+          "runnerMs": 2626,
+          "queueMs": 0,
+          "guestStartMs": 1907,
+          "executionMs": 2618
+        },
+        "outcomes": {
+          "executed": 5,
+          "slot-full": 15
+        }
+      },
+      "check": "published-budget-read-capacity",
+      "status": "not-met",
+      "requests": 20,
+      "successful": 5,
+      "limitMs": 1000,
+      "p95Ms": 2632,
+      "successfulP95Ms": 2647,
+      "statuses": {
+        "200": 5,
+        "503": 15
+      },
+      "scope": "local HTTPS fixture, 20 parallel sockets, read-only, Worker stopped",
+      "configuredRuntimeSlots": 5
+    },
+    {
+      "check": "postgres-logical-backup-and-new-database-restore",
+      "status": "passed",
+      "scope": "disposable local PostgreSQL 17 cluster, different source and restored databases",
+      "projectId": "bccf9894-c052-4615-aa67-ca94cfe7519d",
+      "differentDatabase": true,
+      "fixedHttpsAddress": true,
+      "workerStopped": true,
+      "snapshotObservedAt": "2026-12-02T10:02:05.756Z",
+      "postSnapshotWriteObservedAt": "2026-12-02T10:02:07.197Z",
+      "cutoverStartedAt": "2026-12-02T10:02:07.198Z",
+      "applicationVerifiedAt": "2026-12-02T10:02:09.232Z",
+      "backupMs": 86,
+      "restoreMs": 66,
+      "cutoverToBrowserMs": 2034,
+      "archiveBytes": 76865,
+      "archiveSha256": "fe33877482508931867cf95c2359537b7e880b51713f327c1760e3a78499dcd8",
+      "snapshot": {
+        "workbenchVersion": "123fa8b9-24a0-4953-94d9-54f3d00f24e4",
+        "publishedVersion": "5495d8b8-a007-49bd-98c1-be658b9e6eb2",
+        "generation": 3,
+        "revision": 2,
+        "rowCount": 2,
+        "rowsSha256": "dc19d4f309db7ebafa15aded1aeb5ae6f199b47a34b0fd6e6ac52050c1a0f7b7"
+      },
+      "sourceAfterSnapshot": {
+        "workbenchVersion": "123fa8b9-24a0-4953-94d9-54f3d00f24e4",
+        "publishedVersion": "5495d8b8-a007-49bd-98c1-be658b9e6eb2",
+        "generation": 3,
+        "revision": 3,
+        "rowCount": 3,
+        "rowsSha256": "b52c703dda3a908b80d20aa6c48d5e5b38b082599e344af1a73ed5149dc6ca65"
+      },
+      "restored": {
+        "workbenchVersion": "123fa8b9-24a0-4953-94d9-54f3d00f24e4",
+        "publishedVersion": "5495d8b8-a007-49bd-98c1-be658b9e6eb2",
+        "generation": 3,
+        "revision": 2,
+        "rowCount": 2,
+        "rowsSha256": "dc19d4f309db7ebafa15aded1aeb5ae6f199b47a34b0fd6e6ac52050c1a0f7b7"
+      },
+      "targetAfterNewWrite": {
+        "workbenchVersion": "123fa8b9-24a0-4953-94d9-54f3d00f24e4",
+        "publishedVersion": "5495d8b8-a007-49bd-98c1-be658b9e6eb2",
+        "generation": 3,
+        "revision": 3,
+        "rowCount": 3,
+        "rowsSha256": "4dd98a9faa95642708c5ea223e50f43584d72adb708127c08ecad86e053d70c7"
+      },
+      "postSnapshotWriteExcluded": true,
+      "restoredAppWriteVerified": true
+    },
+    {
+      "check": "workbench-reentry-and-signout",
+      "status": "passed"
+    }
+  ],
+  "notCovered": [
+    "real-model",
+    "off-host-backup",
+    "wal-pitr",
+    "production-rpo-rto",
+    "production-capacity-with-build-traffic",
+    "production-runsc-isolation",
+    "production-host-https"
+  ]
+}

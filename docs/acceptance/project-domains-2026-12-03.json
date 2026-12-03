@@ -1,0 +1,65 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "target": "custom-application-domains",
+  "checked": [
+    "unverified-domain-denied-to-app-and-certificate-access",
+    "actual-txt-and-cname-queries-reject-missing-proof-and-wrong-target",
+    "local-ingress-proves-https-before-connecting",
+    "certificate-approval-is-unavailable-via-the-user-facing-proxy",
+    "same-project-alias-has-its-own-session-and-the-same-application-data",
+    "primary-domain-is-used-by-workbench-open-link",
+    "valid-address-and-txt-alone-cannot-route-with-a-mismatched-https-certificate",
+    "verified-a-record-alias-serves-the-same-project",
+    "updates-and-rollback-preserve-alias-addresses-and-data",
+    "api-restart-preserves-domain-binding-and-app-session",
+    "mobile-domain-panel-does-not-overflow",
+    "disconnect-revokes-alias-and-restores-fallback-without-unpublishing",
+    "ownership-record-removal-revokes-an-existing-alias-authorization"
+  ],
+  "evidence": {
+    "project": "95ed1f5f-dda8-418a-ad88-1fe0610ece44",
+    "dnsQueries": {
+      "TXT": 6,
+      "CNAME": 2,
+      "A": 2,
+      "AAAA": 2
+    },
+    "versions": {
+      "v1": "9e125aa4-4058-444f-9820-7c706ca2c582",
+      "v2": "2dc14f9b-1e3d-4e33-a8cc-3e1a5cbbb4fb"
+    }
+  },
+  "notCovered": [
+    "external-dns-propagation",
+    "public-ca-certificate-issuance",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:domains",
+  "scope": "Headless Chromium, disposable PostgreSQL, live loopback DNS and an HTTPS harness with a pinned local certificate; the API checks TLS with its configured trust",
+  "image": "sha256:9932d97715a8abe8c9fc59afe980349629bb016243d3e99f4246c67deefcc7fa",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 38
+  },
+  "regressions": [
+    {
+      "command": "pnpm acceptance:routes",
+      "passed": 19
+    }
+  ],
+  "runningMacWorkbench": {
+    "url": "http://localhost:64025/?project=7af61c49-c687-497e-8bc4-03caee35e899",
+    "configuredCustomDomains": false,
+    "existingPlatformRelease": true,
+    "projectWrites": 0
+  },
+  "pending": [
+    "actual-production-dns-and-https",
+    "Caddy-custom-domains-config-validation-with-a-deployed-gateway",
+    "production-runsc"
+  ]
+}

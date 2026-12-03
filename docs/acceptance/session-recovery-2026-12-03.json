@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "target": "session-recovery",
+  "mode": "fixture",
+  "runtime": "docker",
+  "transport": "private-https-self-signed-pinned",
+  "checked": [
+    "workbench-expiration-returns-to-authentication-and-removes-private-view",
+    "relogin-restores-workbench-address-and-unsent-draft",
+    "wrong-password-does-not-open-the-workspace",
+    "late-expiration-response-does-not-eject-a-new-session",
+    "published-session-recovers-independently-at-the-original-https-address",
+    "saved-published-data-survives-reauthentication",
+    "explicit-workbench-logout-clears-drafts"
+  ],
+  "evidence": {
+    "project": "807f9a9f-73b6-46fb-be1d-98d5a24bf5f0"
+  },
+  "notCovered": [
+    "production-host",
+    "external-model",
+    "production-runsc"
+  ],
+  "date": "2026-12-03",
+  "command": "pnpm acceptance:session-recovery",
+  "scope": "Independent Chromium sessions, disposable PostgreSQL and loopback model on private HTTPS. Studio and published session expiration were injected only in the disposable database.",
+  "unitTests": {
+    "command": "pnpm test",
+    "passed": 42
+  },
+  "mobileScreenshot": "published-session-expired-mobile-2026-12-03.png",
+  "candidate": "atoms-0.1.0-8459743149a2.tar.gz"
+}

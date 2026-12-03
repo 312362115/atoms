@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-02",
+  "scope": "macOS-hosted disposable Linux VM, loopback-only services and synthetic data",
+  "environment": {
+    "architecture": "aarch64",
+    "virtualization": "Lima 2.3.0 with Apple Virtualization",
+    "guest": "Ubuntu 24.04",
+    "kernel": "6.8.0-147-generic",
+    "cgroups": "v2",
+    "vcpus": 4,
+    "memoryGiB": 5,
+    "postgres": "postgres:17-bookworm"
+  },
+  "sharedKernelAttempt": {
+    "environment": "dedicated OrbStack Linux guest with its own Docker daemon",
+    "status": "failed",
+    "error": "configuring device cgroup: loading device filter: operation not permitted"
+  },
+  "runtimeProbe": {
+    "status": "passed",
+    "exitCode": 0,
+    "command": "sh deploy/check-runsc.sh",
+    "runtime": "runsc release-20261130.0",
+    "platform": "systrap",
+    "sandboxKernel": "4.19.0-gvisor",
+    "image": "sha256:6c0131fcb26a36e84c9fe6e4a38aaf3bec25085654b405748b8363ac11aa8cd1",
+    "checks": {
+      "uid": 1000,
+      "cpuCount": 1,
+      "memoryMiB": 192,
+      "pidsMax": 48,
+      "readOnlyRoot": true,
+      "writableTemporaryDirectory": true,
+      "networkMode": "none",
+      "noHostBindMounts": true,
+      "capabilitiesDropped": true,
+      "noNewPrivileges": true
+    }
+  },
+  "browserSmoke": {
+    "status": "passed",
+    "startedAt": "2026-12-02T13:27:10.804Z",
+    "transport": "private-https-self-signed-pinned",
+    "runtime": "runsc",
+    "mode": "fixture",
+    "projectId": "eac92964-5c9e-4e70-8bdc-8ede3ff206f6",
+    "buildTask": "4be2124c-c39b-451a-99b1-1cc45530a526",
+    "publishTask": "e3099369-1caf-4829-83ad-070961ece759",
+    "versionId": "479288bf-d714-45c6-8779-83eb7b6f4b4a",
+    "browserWidths": [
+      1280,
+      390
+    ],
+    "previewTotalCents": 4444,
+    "publishedTotalCents": 1998,
+    "separatePreviewOrigin": true,
+    "publishedReload": true,
+    "isolatedPostgresBudgets": true
+  },
+  "notCovered": [
+    "real-model",
+    "production-deployed-domains-and-trust-chain",
+    "production-multi-session-capacity-with-parallel-builds",
+    "off-host-WAL-PITR"
+  ],
+  "privateCaddy": {
+    "mode": "fixture",
+    "transport": "caddy-loopback-private-ca-verified",
+    "runtime": "runsc",
+    "status": "passed",
+    "target": "runsc-smoke",
+    "checks": [
+      {
+        "check": "runsc-private-budget-smoke",
+        "status": "passed",
+        "projectId": "bcea9e36-5c1e-4da7-9496-8931e537782f",
+        "buildTask": "ac6b2787-f288-45e0-971c-5e3878603e9a",
+        "publishTask": "7a3e3385-231b-4da6-ae68-c6996c74ecdb",
+        "versionId": "d5d4067a-8d79-4ed6-852e-e9e36614a4a3",
+        "browserWidths": [
+          1280,
+          390
+        ],
+        "previewTotalCents": 4444,
+        "publishedTotalCents": 1998,
+        "separatePreviewOrigin": true,
+        "publishedReload": true,
+        "isolatedPostgresBudgets": true
+      },
+      {
+        "check": "caddy-private-ca-and-three-origins",
+        "status": "passed",
+        "hostnames": [
+          "studio.atoms.test",
+          "preview.apps.atoms.test",
+          "p-bcea9e36-5c1e-4da7-9496-8931e537782f.apps.atoms.test"
+        ],
+        "browserCertificatePinning": false,
+        "studioReady": 200,
+        "previewFrame": 200,
+        "previewApi": 404,
+        "applicationAnonymous": 401,
+        "studioSessionOnApplication": 401
+      },
+      {
+        "check": "published-budget-read-capacity",
+        "status": "passed",
+        "requests": 20,
+        "successful": 20,
+        "limitMs": 1000,
+        "p95Ms": 231,
+        "successfulP95Ms": 231,
+        "statuses": {
+          "200": 20
+        },
+        "sessions": 4,
+        "scope": "multi-session-published-reads",
+        "startedAt": "2026-12-02T13:34:17.790Z",
+        "finishedAt": "2026-12-02T13:34:18.024Z",
+        "parallelBuilds": 0
+      },
+      {
+        "check": "published-budget-reads-during-two-runsc-builds",
+        "status": "passed",
+        "requests": 20,
+        "successful": 20,
+        "limitMs": 1000,
+        "p95Ms": 373,
+        "successfulP95Ms": 373,
+        "statuses": {
+          "200": 20
+        },
+        "sessions": 4,
+        "scope": "multi-session-published-reads",
+        "parallelBuilds": 2,
+        "startedAt": "2026-12-02T13:34:19.142Z",
+        "finishedAt": "2026-12-02T13:34:19.518Z",
+        "overlapped": true,
+        "windows": [
+          {
+            "taskId": "8367b705-ba78-4902-91b8-31b881929456",
+            "checkingAt": "2026-12-02T13:34:18.911Z",
+            "savingAt": "2026-12-02T13:34:21.671Z"
+          },
+          {
+            "taskId": "cce89e24-6a5b-452b-bf3b-4ee9bc32ec25",
+            "checkingAt": "2026-12-02T13:34:18.995Z",
+            "savingAt": "2026-12-02T13:34:21.672Z"
+          }
+        ],
+        "builds": [
+          {
+            "projectId": "a0041948-52d4-44ca-adc2-84d5cbce7ffe",
+            "taskId": "8367b705-ba78-4902-91b8-31b881929456",
+            "admissionMs": 7
+          },
+          {
+            "projectId": "4d672439-71a0-4ee0-81f5-d08ea6533ddc",
+            "taskId": "cce89e24-6a5b-452b-bf3b-4ee9bc32ec25",
+            "admissionMs": 8
+          }
+        ]
+      }
+    ],
+    "caddyVersion": "2.6.2",
+    "listener": "127.0.0.1:443",
+    "certificateTrust": "local CA in a new Chromium NSS trust store and explicit Node CA validation"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "mode": "fixture",
+  "transport": "private-https-self-signed-pinned",
+  "runtime": "docker",
+  "status": "passed",
+  "checks": [
+    {
+      "check": "missing-model-failure-survives-reload",
+      "status": "passed",
+      "taskId": "a5ed33e0-ccda-418d-b616-c2d93e494ace"
+    },
+    {
+      "check": "https-session-boundary-and-relogin",
+      "status": "passed"
+    },
+    {
+      "check": "history-preview-source-and-temporary-data",
+      "status": "passed"
+    },
+    {
+      "check": "release-candidate-forced-failure",
+      "source": "fixture runner relay"
+    },
+    {
+      "check": "failed-update-keeps-live-v1",
+      "status": "passed",
+      "taskId": "4274d13d-ee53-4777-aaf2-ddcac1f96c9e"
+    },
+    {
+      "check": "workbench-reentry-and-signout",
+      "status": "passed"
+    },
+    {
+      "check": "build-preview-publish-update-rollback",
+      "status": "passed",
+      "projectId": "44cbbff0-af31-4d6b-baca-dff8473cc180",
+      "buildTasks": [
+        "901bf040-bb3c-48ec-8b80-59d01ed624ab",
+        "19c76d6e-1665-4190-878c-77c93e46ca7c"
+      ],
+      "releaseTasks": [
+        "87f2eeb2-d900-49a1-b2fc-81860a84fe30",
+        "32290401-5b0f-4c76-8bcb-11802d5d8924",
+        "74b587fc-a05f-4e77-afa7-dbfa6a802b10"
+      ],
+      "versions": [
+        "e4fa2081-1df4-4955-9a62-7980eef7f4ec",
+        "772cb616-b8b3-40dd-8ce9-890d049a9988"
+      ],
+      "calls": [
+        {
+          "task_id": "901bf040-bb3c-48ec-8b80-59d01ed624ab",
+          "state": "completed",
+          "response_hash": "87e1b2a36d65bef77b7b2f5e0ed784fada48f288ac7cf4ef500882b1faedddd0"
+        },
+        {
+          "task_id": "19c76d6e-1665-4190-878c-77c93e46ca7c",
+          "state": "completed",
+          "response_hash": "a3bb2ba3a436480d1c8d9be784265a85cde6cf40cdb22a2890a2ae84c43629cf"
+        }
+      ],
+      "releases": [
+        {
+          "operation": "publish",
+          "generation": 1,
+          "version_id": "e4fa2081-1df4-4955-9a62-7980eef7f4ec"
+        },
+        {
+          "operation": "publish",
+          "generation": 2,
+          "version_id": "772cb616-b8b3-40dd-8ce9-890d049a9988"
+        },
+        {
+          "operation": "rollback",
+          "generation": 3,
+          "version_id": "e4fa2081-1df4-4955-9a62-7980eef7f4ec"
+        }
+      ],
+      "data": [
+        {
+          "environment": "preview",
+          "revision": 1,
+          "row_count": 1
+        },
+        {
+          "environment": "published",
+          "revision": 1,
+          "row_count": 1
+        }
+      ]
+    },
+    {
+      "check": "worker-killed-and-restarted",
+      "status": "passed",
+      "taskId": "13ad13aa-f9cb-4698-88be-a0208baedf14",
+      "modelCalls": 1,
+      "clock": "fixture lease and outbox timestamps advanced",
+      "endState": "failed",
+      "createdVersion": false
+    }
+  ],
+  "notCovered": [
+    "production-host-https",
+    "full-production-isolation",
+    "capacity",
+    "disaster-recovery",
+    "real-model",
+    "runsc"
+  ]
+}

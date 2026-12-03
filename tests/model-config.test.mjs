@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp,rm,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {admitModel,checkModelResources,configuredModel,loadModelCatalog,modelReference,publicModels} from '../server/model-config.mjs';
+import {postModelRequest} from '../server/model-provider.mjs';
 
 test('registered model revisions bind routes and capabilities without exposing credentials',async()=>{
   const temp=await mkdtemp('/tmp/atoms-model-config-');
@@ -57,4 +58,19 @@ test('changing the token limit protocol invalidates pinned requests, and default
   assert.equal(configuredModel(modern,null).tokenLimitField,'max_completion_tokens');
   assert.throws(()=>configuredModel(modern,pinned),error=>error.reason==='MODEL_PROFILE_CHANGED');
   assert.throws(()=>admitModel(invalid),error=>error.reason==='MODEL_PROFILES_INVALID');
+});
+
+test('DeepSeek uses non-thinking completions for tool round trips without changing other providers',async()=>{
+  const received=[];
+  const request=async (url,options)=>received.push(JSON.parse(options.body));
+  const messages=[{role:'user',content:'Check the schedule.'}];
+  const tools=[{type:'function',function:{name:'check_schedule'}}];
+  for(const base of ['https://api.deepseek.com','https://api.example.com']){
+    const catalog=loadModelCatalog({OPENAI_BASE_URL:base,OPENAI_MODEL:'sample',OPENAI_API_KEY:'test-only'});
+    await postModelRequest(configuredModel(catalog,null),{messages,tools,maxTokens:200,stream:true},request);
+  }
+  assert.deepEqual(received[0].thinking,{type:'disabled'});
+  assert.equal(received[1].thinking,undefined);
+  assert.deepEqual(received[0].tools,tools);
+  assert.equal(received[0].stream,true);
 });

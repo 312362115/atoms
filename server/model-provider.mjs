@@ -2,9 +2,12 @@ import {Problem} from './problem.mjs';
 
 export function postModelRequest(config,{messages,maxTokens,tools=[],stream=false,signal},request=fetch){
   const {endpoint,key,model,tokenLimitField='max_tokens',streamUsage}=config;
+  // DeepSeek thinking mode requires replaying reasoning content during tool calls.
+  const deepseek=endpoint.origin==='https://api.deepseek.com';
   return request(endpoint,{method:'POST',redirect:'error',
     headers:{...(key?{authorization:'Bearer '+key}:{}),'content-type':'application/json'},
     body:JSON.stringify({model,messages,[tokenLimitField]:maxTokens,...(tools.length?{tools}:{}),
+      ...(deepseek?{thinking:{type:'disabled'}}:{}),
       ...(stream?{stream:true,...(streamUsage?{stream_options:{include_usage:true}}:{})}:{})}),signal});
 }
 

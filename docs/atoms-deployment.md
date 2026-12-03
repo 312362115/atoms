@@ -346,6 +346,12 @@ ATOMS_ACCEPTANCE_SANDBOX=runsc node tests/acceptance/runsc-smoke.mjs --caddy
 
 Runner 启动时解析镜像 ID，并用同一个 ID 执行后续构建、检查和运行。启动时校验部署包清单中的镜像 ID。镜像标签改指后，运行中的 Runner 仍使用原镜像。切换版本时启动对应目录的 Runner，并保留在用镜像直至其退出。
 
+### 公网 IP 验收入口
+
+在 `atoms.env` 和 Runner 配置里填写同一个公网 IP 的三个 HTTPS 地址。设置 `SITE_ORIGIN=https://192.0.2.10:18443`、`PREVIEW_ORIGIN=https://192.0.2.10:18444` 和 `APP_RELEASE_ORIGIN=https://192.0.2.10:18445`。反向代理在三个端口终止 TLS，将对应的 IP 与端口传给回环 API。
+
+发布链接使用 `https://192.0.2.10:18445/app/<项目地址名>`。每个应用使用自己的登录 Cookie 路径，工作台维持独立会话。验收机使用临时证书时，在专用浏览器配置中信任该证书。API、Runner 套接字及 PostgreSQL 仅在服务器内部访问。
+
 ### 自定义发布域名
 
 在 API 环境设置 `ATOMS_CUSTOM_DOMAIN_INGRESS` 指向可达的 HTTPS 网关 IP。使用 `ATOMS_CUSTOM_DOMAIN_CNAME` 设定 CNAME 目标，或使用 `ATOMS_CUSTOM_DOMAIN_ADDRESSES` 配置逗号分隔的 A/AAAA 地址。`ATOMS_CUSTOM_DOMAIN_ALLOWLIST` 可以限制域名范围，`ATOMS_CUSTOM_DOMAIN_DNS_SERVERS` 可以指定部署信任的解析器。执行 `pnpm migrate` 后部署 API。

@@ -8,7 +8,7 @@ import argon2 from 'argon2';
 import { database, digest, isId, finalPhases, Problem, transaction } from './db.mjs';
 import {databaseReady,readSchema,webBuildReady} from './deployment-readiness.mjs';
 import {operationStatus} from './operation-status.mjs';
-import { appDomain, hostedReleaseUrl, previewOrigin, production, releaseUrl, workbench } from './config.mjs';
+import { appDomain, hostedReleaseUrl, previewOrigin, production, releaseOrigin, releaseUrl, workbench } from './config.mjs';
 import { applicationRows, artifactSource, documentFor, executionArtifact,pagePaths, patchArtifactSource } from './artifact.mjs';
 import { mergeVisualEdits,visualPatch } from './visual-edits.mjs';
 import { catalogIcon,listVisualIcons } from './visual-icons.mjs';
@@ -63,7 +63,7 @@ const site=express();
 site.disable('x-powered-by');
 const apiPort=Number(process.env.PORT || workbench.port || 3000);
 const customDomainConfig=domainConfig(process.env);
-const hosted=hostedAddresses({pool,workbench,preview:previewOrigin,releaseUrl,hostedReleaseUrl,projectFor,requireStudio,throttle});
+const hosted=hostedAddresses({pool,workbench,preview:previewOrigin,releaseOrigin,releaseUrl,hostedReleaseUrl,projectFor,requireStudio,throttle});
 const domains=projectDomains({pool,config:customDomainConfig,studio:workbench,preview:previewOrigin,appDomain,apiPort,
   hosted,requireStudio,projectFor,throttle});
 const runtimeMonitor=runtimeObserver(pool);
@@ -83,8 +83,21 @@ async function audience(req) {
   const host=req.headers.host;
   if (host===workbench.host) return {key:'studio',origin:workbench.origin};
   if (host===previewOrigin.host) return {key:'preview',origin:previewOrigin.origin};
+  if (releaseOrigin && host===releaseOrigin.host) {
+    if (['GET','HEAD'].includes(req.method) && (req.path.startsWith('/assets/')||req.path==='/favicon.svg')) {
+      return {key:'assets',origin:releaseOrigin.origin};
+    }
+    const match=/^\/app\/([a-z0-9-]{6,38})(?=\/|$)/.exec(req.path);
+    if (match) {
+      const [prefix,label]=match;
+      const candidate=/^p-([a-f0-9-]{36})$/.exec(label)?.[1];
+      const scope=isId(candidate)?{key:candidate,origin:releaseOrigin.origin}:await hosted.route(host,label);
+      if(scope)return {...scope,prefix};
+    }
+    throw new Problem(404,'站点不可访问');
+  }
   const candidate=/^p-([a-f0-9-]{36})\./.exec(host || '')?.[1];
-  if(isId(candidate)){
+  if(!releaseOrigin && isId(candidate)){
     const url=new URL(releaseUrl(candidate));
     if(host===url.host)return {key:candidate,origin:url.origin};
   }
@@ -92,7 +105,8 @@ async function audience(req) {
   if(alias)return alias;
   throw new Problem(404,'站点不可访问');
 }
-function token(req,name=cookieName) {
+const scopedCookie=req=>req.scope?.prefix?(production?'__Secure-atoms-app-session':'atoms-app-session'):cookieName;
+function token(req,name=scopedCookie(req)) {
   return req.headers.cookie?.split(';').map(v=>v.trim()).find(v=>v.startsWith(name+'='))?.slice(name.length+1);
 }
 function throttle(key, max, duration) {
@@ -116,8 +130,8 @@ function requireStudio(req,_res,next) {
   if (req.scope.key!=='studio') return next(new Problem(404,'该接口不可访问'));
   next();
 }
-function cookie(value, seconds) {
-  return cookieName+'='+value+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+seconds+(production?'; Secure':'');
+function cookie(req, value, seconds) {
+  return scopedCookie(req)+'='+value+'; Path='+(req.scope.prefix??'/')+'; HttpOnly; SameSite=Strict; Max-Age='+seconds+(production?'; Secure':'');
 }
 
 domains.mountIngress(site);
@@ -128,6 +142,10 @@ site.use(async(req,res,next)=>{
   if (production) res.setHeader('Strict-Transport-Security','max-age=31536000');
   try {
     req.scope=await audience(req);
+    if (req.scope.prefix) {
+      const remainder=req.url.slice(req.scope.prefix.length);
+      req.url=remainder.startsWith('/')?remainder:'/'+remainder;
+    }
     if(req.scope.key==='preview' && !(req.method==='GET' && /^\/frames\/[0-9a-f-]+$/.test(req.path))) {
       throw new Problem(404,'预览站点只提供应用子文档');
     }
@@ -197,7 +215,7 @@ site.post('/api/session',async (req,res)=>{
   const raw=randomBytes(32).toString('hex');
   await pool.query("INSERT INTO sessions VALUES ($1,$2,$3,now()+interval '8 hours')",[digest(raw),account.id,req.scope.audience??req.scope.key]);
   await pool.query('DELETE FROM sessions WHERE expires_at<=now()');
-  res.set('Set-Cookie',cookie(raw,28800)).json({ok:true});
+  res.set('Set-Cookie',cookie(req,raw,28800)).json({ok:true});
 });
 site.use('/api',async (req,_res,next)=>{
   const raw=token(req);
@@ -212,7 +230,7 @@ site.use('/api',async (req,_res,next)=>{
 });
 site.delete('/api/session',async (req,res)=>{
   await pool.query('DELETE FROM sessions WHERE digest=$1',[req.sessionDigest]);
-  res.set('Set-Cookie',cookie('',0)).json({ok:true});
+  res.set('Set-Cookie',cookie(req,'',0)).json({ok:true});
 });
 site.get('/api/agent/operations',requireStudio,async(req,res)=>{
   const [status,runner]=await Promise.all([operationStatus(pool,req.account,schemaRevision),sandboxCapacity()]);

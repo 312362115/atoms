@@ -61,7 +61,7 @@ function HostedAddress({project,published,onClose,onChange}:AddressProps&{onClos
             <label>平台地址名称<input autoCapitalize="none" spellCheck={false} required value={label} maxLength={30}
               disabled={saving} onChange={event=>{setLabel(event.target.value);setError('');setNotice('');}}
               aria-describedby="hosted-address-format"/></label>
-            <p id="hosted-address-format" className="observation-address">{settings.hostSuffix} · 6 至 30 个小写字母、数字或连字符</p>
+            <p id="hosted-address-format" className="observation-address">{settings.hostSuffix&&settings.hostSuffix+' · '}6 至 30 个小写字母、数字或连字符</p>
             <div className="actions">
               {published&&<button type="button" onClick={()=>void copy()}>复制平台地址</button>}
               {settings.current&&<button type="button" disabled={saving} onClick={()=>void save(null)}>使用系统地址</button>}

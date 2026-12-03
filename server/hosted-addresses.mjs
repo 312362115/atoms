@@ -12,19 +12,19 @@ function suggestion(project){
   return stem+'-'+project.id.slice(0,8);
 }
 
-export function hostedAddresses({pool,workbench,preview,releaseUrl,hostedReleaseUrl,projectFor,requireStudio,throttle}){
-  const hostSuffix=new URL(hostedReleaseUrl('sample')).host.slice('sample'.length);
-  const allowed=label=>hostedLabel(label)&&new URL(hostedReleaseUrl(label)).hostname!==workbench.hostname&&
-    new URL(hostedReleaseUrl(label)).hostname!==preview.hostname;
-  async function route(host){
-    if(typeof host!=='string'||!host.endsWith(hostSuffix))return null;
-    const label=host.slice(0,-hostSuffix.length);
+export function hostedAddresses({pool,workbench,preview,releaseOrigin,releaseUrl,hostedReleaseUrl,projectFor,requireStudio,throttle}){
+  const hostSuffix=releaseOrigin?'':new URL(hostedReleaseUrl('sample')).host.slice('sample'.length);
+  const allowed=label=>hostedLabel(label)&&(Boolean(releaseOrigin)||new URL(hostedReleaseUrl(label)).hostname!==workbench.hostname&&
+    new URL(hostedReleaseUrl(label)).hostname!==preview.hostname);
+  async function route(host,pathLabel){
+    if(typeof host!=='string'||(releaseOrigin?host!==releaseOrigin.host:!host.endsWith(hostSuffix)))return null;
+    const label=releaseOrigin?pathLabel:host.slice(0,-hostSuffix.length);
     if(!allowed(label))return null;
-    const origin=hostedReleaseUrl(label);
-    if(new URL(origin).host!==host)return null;
+    const url=new URL(hostedReleaseUrl(label));
+    if(url.host!==host)return null;
     const {rows:[row]}=await pool.query(`SELECT h.id,h.project_id FROM hosted_project_addresses h JOIN projects p ON p.id=h.project_id
       WHERE h.label=$1 AND h.issued_at IS NOT NULL AND p.deleted_at IS NULL`,[label]);
-    return row?{key:row.project_id,audience:'hosted:'+row.id,origin}:null;
+    return row?{key:row.project_id,audience:'hosted:'+row.id,origin:url.origin}:null;
   }
 
   async function preferredMany(db,projects){

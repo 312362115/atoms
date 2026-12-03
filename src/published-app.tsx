@@ -1,10 +1,11 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
-import {api,reason,RequestError} from './requests';
+import {api,applicationPrefix,reason,RequestError} from './requests';
 import {Preview} from './app-preview';
 
 export type PublishedProject={id:string;name:string;version:string|null;generation:number;paused:boolean};
 type Availability=Pick<PublishedProject,'version'|'generation'|'paused'>;
 type LiveFrame={channel:string;document?:string;src?:string;number:number;path?:string;pages?:string[];version:string;generation:number};
+const pagePath=()=>window.location.pathname.slice(applicationPrefix().length)||'/';
 
 export default function PublishedApp({project,onExit}:{project:PublishedProject;onExit:()=>void}){
   const [data,setData]=useState<LiveFrame|null>(null);
@@ -12,7 +13,7 @@ export default function PublishedApp({project,onExit}:{project:PublishedProject;
   const [error,setError]=useState('');
   const [loading,setLoading]=useState(false);
   const [reload,setReload]=useState(0);
-  const [path,setPath]=useState(()=>window.location.pathname);
+  const [path,setPath]=useState(pagePath);
   const nextObservation=useRef(0);
   const lastObservation=useRef(0);
   const available=availability.version!==null&&!availability.paused;
@@ -28,11 +29,11 @@ export default function PublishedApp({project,onExit}:{project:PublishedProject;
     });
   },[]);
   const navigate=useCallback((next:string)=>{
-    if(window.location.pathname===next)return;
-    window.history.pushState(null,'',next);setPath(next);
+    if(pagePath()===next)return;
+    window.history.pushState(null,'',applicationPrefix()+next);setPath(next);
   },[]);
   useEffect(()=>{
-    const pop=()=>setPath(window.location.pathname);
+    const pop=()=>setPath(pagePath());
     window.addEventListener('popstate',pop);
     return ()=>window.removeEventListener('popstate',pop);
   },[]);

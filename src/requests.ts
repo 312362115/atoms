@@ -14,9 +14,14 @@ export function onSessionLoss(listener:()=>void){
 }
 export const isSessionFailure=(code:unknown)=>code==='SESSION_EXPIRED'||code==='SESSION_REQUIRED';
 
+export function applicationPrefix(location=window.location):string {
+  const ip=/^\d+(?:\.\d+){3}$/.test(location.hostname)||location.hostname.startsWith('[');
+  return ip?(/^\/app\/[a-z0-9-]{6,38}(?=\/|$)/.exec(location.pathname)?.[0]??''):'';
+}
+
 export async function apiFetch(url:string,options?:RequestInit):Promise<Response>{
   const sentIn=authenticatedSession;
-  const response=await fetch(url,options);
+  const response=await fetch(url.startsWith('/api/')?applicationPrefix()+url:url,options);
   if(response.status===401&&sentIn!==null&&sentIn===authenticatedSession&&!options?.signal?.aborted){
     const failure=await response.clone().json().catch(()=>null);
     if(sentIn===authenticatedSession&&!options?.signal?.aborted&&isSessionFailure(failure?.code)){
